@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
 const require=createRequire(import.meta.url);
-const {chromium}=require('/home/hermes/projects/system8-m365-dashboard/node_modules/playwright');
-const executablePath='/home/hermes/projects/system8-m365-dashboard/test-results/playwright-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/home/hermes/projects/system8-m365-dashboard/node_modules/playwright');
+const executablePath=process.env.PLAYWRIGHT_EXECUTABLE||'/home/hermes/projects/system8-m365-dashboard/test-results/playwright-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
 const URL=process.env.PATH_BUDGET_TOOL_URL||'http://127.0.0.1:3362/tools/sharepoint-path-budget/';
 async function session(width=1440){const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-zygote','--single-process']});const context=await browser.newContext({viewport:{width,height:1000},acceptDownloads:true});const page=await context.newPage();const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));return {browser,context,page,errors,requests};}
 async function check(page,text='Docs\nDocs/a.txt\ndocs/A.txt\n=SUM(1,2).txt\n<img src=x onerror=alert(1)>'){await page.locator('#root-a').fill('sites/A/Docs');await page.locator('#root-b').fill('s/D');await page.locator('#paths').fill(text);await page.locator('#check').click();}
