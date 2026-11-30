@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {join,isAbsolute} from 'node:path';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/home/hermes/projects/system8-m365-dashboard/node_modules/playwright');
+const executablePath=process.env.PLAYWRIGHT_EXECUTABLE||'/home/hermes/projects/system8-m365-dashboard/test-results/playwright-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const url=process.env.BATCH_TOOL_URL||'http://127.0.0.1:3381/tools/batch-response-review/';
+const evidence=process.env.BATCH_EVIDENCE_DIR;
+assert.ok(evidence&&isAbsolute(evidence),'Set a fresh absolute BATCH_EVIDENCE_DIR');await mkdir(evidence,{recursive:true});
+async function open(t,width=1440){const b=await chromium.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-zygote','--single-process']});t.after(()=>b.close());const p=await b.newPage({viewport:{width,height:1000},acceptDownloads:true});p.setDefaultTimeout(5000);p.audit={requests:[],errors:[]};p.on('request',r=>p.audit.requests.push({url:r.url(),method:r.method()}));p.on('pageerror',e=>p.audit.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')p.audit.errors.push(m.text());});await p.goto(url);assert.equal(await p.locator('#review').count(),1,'Review batch control exists');return p;}
+// Synthetic test evidence only; no production sample is loaded.
+const requests=JSON.stringify({requests:[{id:'Root',method:'GET',url:'/users/internal?SECRET'},{id:'Mid',method:'POST',url:'/groups',dependsOn:['root']},{id:'Leaf',method:'GET',url:'/me',dependsOn:['mid']},{id:'Missing',method:'GET',url:'/me'}]});
+const responses=JSON.stringify({responses:[{id:'leaf',status:200},{id:'ROOT',status:429,headers:{'retry-after':'30',secret:'SECRET'}},{id:'mid',status:202,body:{'@odata.nextLink':'SECRET'}}]});
+async function review(p,a=requests,b=responses){await p.locator('#requests').fill(a);await p.locator('#responses').fill(b);await p.locator('#review').click();}
+async function download(p,id){const next=p.waitForEvent('download');await p.locator('#'+id).click();return readFile(await (await next).path(),'utf8');}
+test('keyboard review correlates rows, inspects ancestry and downloads all normalized evidence',async t=>{
+ const p=await open(t);assert.equal(await p.locator('#requests').inputValue(),'');assert.equal(await p.locator('#json').isDisabled(),true);
+ await p.keyboard.press('Tab');assert.match(await p.locator(':focus').textContent(),/Skip/);await p.keyboard.press('Enter');assert.equal(await p.locator('#requests').evaluate(e=>e===document.activeElement),true);
+ await p.locator('#requests').fill(requests);await p.locator('#responses').fill(responses);await p.locator('#review').focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#results').evaluate(e=>e===document.activeElement),true);
+ assert.equal(await p.locator('#rows tr').count(),4);assert.match(await p.locator('#summary').textContent(),/4 requests.*3 responses.*1 unavailable/);
+ await p.locator('#request-select').selectOption('2');assert.match(await p.locator('#request-details').textContent(),/Root.*429/s);assert.match(await p.locator('#request-details').textContent(),/Mid.*202/s);assert.match(await p.locator('#request-details').textContent(),/transitive/i);assert.match(await p.locator('#request-details').textContent(),/2xx with unresolved ancestry/);
+ const out=JSON.parse(await download(p,'json'));assert.equal(out.rows.length,4);assert.equal(out.rows[3].status,null);assert.equal(out.rows[0].retryAfter.seconds,'30');assert.ok(!JSON.stringify(out).includes('SECRET'));assert.match(await download(p,'csv'),/Missing/);
+});
+test('input edits, errors and clear withdraw old results and preserve recoverable text',async t=>{
+ const p=await open(t);for(const id of ['requests','responses']){await review(p);await download(p,'json');await p.locator('#'+id).fill('bad SECRET');assert.equal(await p.locator('#json').isDisabled(),true);assert.equal(await p.locator('#results').isVisible(),false);assert.equal(await p.locator('#rows tr').count(),0);await p.locator('#review').click();assert.equal(await p.locator('#'+id).inputValue(),'bad SECRET');assert.match(await p.locator('#error').textContent(),/JSON/);assert.ok(!(await p.locator('#error').textContent()).includes('SECRET'));assert.equal(await p.locator('#error').evaluate(e=>e===document.activeElement),true);}
+ await p.locator('#clear').click();assert.equal(await p.locator('#requests').inputValue(),'');assert.equal(await p.locator('#responses').inputValue(),'');assert.equal(await p.locator('#requests').evaluate(e=>e===document.activeElement),true);
+ await review(p,'x'.repeat(1048577));assert.match(await p.locator('#error').textContent(),/1 MiB/);
+});
+test('local custody has no content network or persistence; clear revokes created object URLs',async t=>{
+ const p=await open(t),requestsSeen=[],errors=[];p.on('request',r=>requestsSeen.push(r.url()));p.on('pageerror',e=>errors.push(e.message));
+ await p.evaluate(()=>{window.calls=[];for(const [o,k] of [[Storage.prototype,'setItem'],[window,'fetch'],[XMLHttpRequest.prototype,'open'],[navigator,'sendBeacon'],[IDBFactory.prototype,'open']])o[k]=()=>{window.calls.push(k);throw Error('Unexpected custody call');};window.created=[];window.revoked=[];const c=URL.createObjectURL.bind(URL),r=URL.revokeObjectURL.bind(URL);URL.createObjectURL=b=>{const u=c(b);window.created.push(u);return u;};URL.revokeObjectURL=u=>{window.revoked.push(u);r(u);};});
+ await review(p);await download(p,'json');await p.locator('#clear').click();assert.deepEqual(await p.evaluate(()=>window.calls),[]);assert.ok(await p.evaluate(()=>window.created.length>0&&window.created.every(u=>window.revoked.includes(u))));assert.deepEqual(requestsSeen,[]);assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>localStorage.length+sessionStorage.length),0);assert.equal(await p.evaluate(()=>document.cookie),'');assert.equal(await p.evaluate(async()=>(await caches.keys()).length),0);assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.getRegistrations()).length),0);await p.reload();assert.equal(await p.locator('#requests').inputValue(),'');
+ assert.ok(p.audit.requests.every(r=>r.method==='GET'&&[url,url+'style.css',url+'app.mjs',url+'core.mjs'].includes(r.url)));assert.deepEqual(p.audit.errors,[]);
+ await writeFile(join(evidence,'build-custody.json'),JSON.stringify({requestsSeen,initialAndReloadRequests:p.audit.requests,errors,custodyCalls:[]},null,2),{flag:'wx'});
+});
+test('all 20 requests export from any selection with denied, pending and missing evidence intact',async t=>{
+ const p=await open(t);const statuses=[200,202,401,403,429,424,302,500];const a=JSON.stringify({requests:Array.from({length:20},(_,i)=>({id:`r${i}`,method:i%2?'PATCH':'GET',url:'/users/internal?PRIVATE-DISCARD',secret:'PRIVATE-DISCARD',dependsOn:i?[`r${i-1}`]:[]}))});const b=JSON.stringify({responses:Array.from({length:19},(_,i)=>({id:`R${i}`,status:statuses[i%statuses.length],body:{secret:'PRIVATE-DISCARD'},headers:{secret:'PRIVATE-DISCARD'}})).reverse()});
+ await review(p,a,b);assert.equal(await p.locator('#rows tr').count(),20);assert.equal(await p.locator('#request-select option').count(),20);await p.locator('#request-select').selectOption('19');assert.match(await p.locator('#request-details').textContent(),/Unavailable/);assert.equal(await p.locator('#request-details li').count(),19);const json=await download(p,'json');assert.equal(JSON.parse(json).rows.length,20);assert.ok(!json.includes('PRIVATE-DISCARD'));assert.equal((await download(p,'csv')).split('\r\n').length,22);
+ await p.locator('#request-select').selectOption('2');assert.match(await p.locator('#request-details').textContent(),/sign-in and permission context/i);await p.locator('#request-select').selectOption('3');assert.match(await p.locator('#request-details').textContent(),/Access denied/);assert.match(await p.locator('#request-details').textContent(),/never approves replay/);
+});
+test('independent optional files enforce fatal UTF-8 and size bounds without leaking errors',async t=>{
+ const p=await open(t);assert.equal(await p.locator('#request-file').count(),1,'Request file input exists');const f=buffer=>({name:'synthetic.json',mimeType:'application/json',buffer});await review(p);
+ await p.locator('#request-file').setInputFiles(f(Buffer.from([255])));await p.waitForFunction(()=>!document.querySelector('#error').hidden);assert.match(await p.locator('#error').textContent(),/UTF-8/);assert.equal(await p.locator('#requests').inputValue(),requests);assert.equal(await p.locator('#json').isDisabled(),true);
+ await p.locator('#response-file').setInputFiles(f(Buffer.alloc(1048577)));assert.match(await p.locator('#error').textContent(),/1 MiB/);assert.equal(await p.locator('#responses').inputValue(),responses);
+ await p.locator('#request-file').setInputFiles(f(Buffer.from('\ufeff'+requests)));await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('loaded'));
+ await p.locator('#response-file').setInputFiles(f(Buffer.from(responses)));await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('Response file loaded'));await p.locator('#review').click();assert.equal(JSON.parse(await download(p,'json')).rows.length,4);
+ await p.evaluate(()=>{File.prototype.arrayBuffer=()=>Promise.reject(Error('SECRET'));});await p.locator('#request-file').setInputFiles(f(Buffer.from(requests)));await p.waitForFunction(()=>!document.querySelector('#error').hidden);assert.match(await p.locator('#error').textContent(),/read/);assert.ok(!(await p.locator('#error').textContent()).includes('SECRET'));assert.equal(await p.locator('#requests').inputValue(),requests);
+});
+test('delayed file reads cannot overwrite edits, clear, cancellation or a newer choice on either side',async t=>{
+ const p=await open(t);assert.equal(await p.locator('#request-file').count(),1,'Request file input exists');const f=text=>({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(text)});await review(p);
+ await p.evaluate(()=>{const original=File.prototype.arrayBuffer;window.reads=[];File.prototype.arrayBuffer=function(){return new Promise((resolve,reject)=>window.reads.push(()=>original.call(this).then(resolve,reject)));};});
+ const finish=()=>p.evaluate(()=>window.reads.shift()());
+ await p.locator('#request-file').setInputFiles(f(requests));assert.equal(await p.locator('#review').isDisabled(),true);await p.locator('#requests').fill('edited');await finish();await p.waitForTimeout(50);assert.equal(await p.locator('#requests').inputValue(),'edited');assert.equal(await p.locator('#review').isDisabled(),false);
+ await p.locator('#request-file').setInputFiles(f(requests));await p.locator('#responses').fill('other side edited');await finish();await p.waitForTimeout(50);assert.equal(await p.locator('#requests').inputValue(),'edited');
+ await p.locator('#request-file').setInputFiles(f(requests));await p.locator('#cancel-read').click();await finish();await p.waitForTimeout(50);assert.equal(await p.locator('#requests').inputValue(),'edited');assert.match(await p.locator('#status').textContent(),/cancel/i);
+ await p.locator('#request-file').setInputFiles(f(requests));await p.locator('#clear').click();await finish();await p.waitForTimeout(50);assert.equal(await p.locator('#requests').inputValue(),'');assert.equal(await p.locator('#request-file').inputValue(),'');assert.equal(await p.locator('#response-file').inputValue(),'');
+ await p.locator('#request-file').setInputFiles(f('old'));await p.locator('#request-file').setInputFiles(f(requests));await p.evaluate(()=>window.reads.pop()());await p.waitForFunction(()=>document.querySelector('#requests').value.includes('Root'));await finish();await p.waitForTimeout(50);assert.equal(await p.locator('#requests').inputValue(),requests);
+ await p.locator('#request-file').setInputFiles(f('stale request'));await p.locator('#response-file').setInputFiles(f(responses));await p.evaluate(()=>window.reads.pop()());await p.waitForFunction(()=>document.querySelector('#responses').value.includes('leaf'));await finish();await p.waitForTimeout(50);assert.equal(await p.locator('#requests').inputValue(),requests);
+});
+test('file chooser opening and cancellation immediately withdraw existing evidence while preserving text',async t=>{
+ const p=await open(t);assert.equal(await p.locator('#request-file').count(),1,'Request file input exists');for(const id of ['request-file','response-file']){
+  await review(p);const next=p.waitForEvent('filechooser');await p.locator('#'+id).click();const chooser=await next;assert.equal(await p.locator('#json').isDisabled(),true);assert.equal(await p.locator('#results').isVisible(),false);await chooser.setFiles([]);await p.locator('#'+id).dispatchEvent('cancel');assert.equal(await p.locator('#requests').inputValue(),requests);assert.equal(await p.locator('#responses').inputValue(),responses);
+ }
+});
+test('narrow-screen table scroll reveals HTTP evidence without scrolling the page',async t=>{
+ const p=await open(t,320);await review(p);assert.match(await p.locator('#table-help').textContent(),/scroll.*horizontally/i);const table=p.locator('.table-wrap');await table.focus();await p.keyboard.press('ArrowRight');await p.waitForTimeout(150);assert.ok(await table.evaluate(e=>e.scrollLeft>0));assert.equal(await p.evaluate(()=>scrollX),0);await table.evaluate(e=>{e.scrollLeft=e.scrollWidth;});assert.ok(await table.evaluate(e=>e.scrollLeft>300));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+});
+test('desktop and mobile retain inert paths, visible focus and table-only horizontal scroll',async t=>{
+ for(const width of [1440,390,320]){const p=await open(t,width);await p.locator('header a').focus();assert.equal(await p.locator('header a').evaluate(e=>getComputedStyle(e).outlineColor),'rgb(255, 255, 255)');
+ const malicious=JSON.stringify({requests:[{id:'-formula',method:'GET',url:'=<img/src=x/onerror=alert(1)>'+ 'x'.repeat(200)+'?SECRET'}]});await review(p,malicious,'{"responses":[]}');assert.equal(await p.locator('#rows img').count(),0);assert.equal(await p.locator('#rows a').count(),0);assert.match(await p.locator('#rows').textContent(),/<img/);assert.match(await download(p,'csv'),/"'=<img/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await review(p);await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:join(evidence,`build-ui-${width}.png`),fullPage:true});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(p.audit.errors,[]);assert.ok(p.audit.requests.every(r=>r.method==='GET'&&[url,url+'style.css',url+'app.mjs',url+'core.mjs'].includes(r.url)));await writeFile(join(evidence,`build-browser-${width}.json`),JSON.stringify(p.audit,null,2),{flag:'wx'});
+ }
+});

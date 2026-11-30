@@ -2,6 +2,12 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Graph Batch Response Review — 1.0.0 (2026-11-30)
+
+Match individual Microsoft Graph batch responses to their requests and inspect missing, failed and dependent results. Paste or open one original batch request JSON and its corresponding response JSON, then select Review batch. Review HTTP evidence in original request order, select any request to inspect direct/transitive declared ancestors, and download all rows as normalized JSON or protected CSV. No sign-in, scopes, consent, API or license is needed for local review; obtaining batch evidence remains separately authorized work in your own client.
+
+Limits: 1 MiB UTF-8 per side, 1–20 requests and 0–20 responses; case-insensitive ID correlation with documented ASCII ID subset. Relative request paths only; query strings, bodies and arbitrary headers are discarded except normalized Retry-After evidence and a continuation-present flag. Paths and IDs still contain internal metadata; not a full redaction guarantee. Missing replies stay unavailable,202 stays pending, and HTTP2xx is not business completion. No full Graph request validation, automatic replay, retry-safety approval, entitlement or completeness verdict. Browser-memory processing, no upload/storage/authentication/tenant action. Clear/reload does not erase originals/downloads. Contract/changelog: `docs/batch-response-review.md`. Browser tests use `BATCH_TOOL_URL` and fresh absolute `BATCH_EVIDENCE_DIR`.
+
 ## Teams Attendance Segment Review — 1.0.0 (2026-11-29)
 Review connection time and uncovered spans for a selected segment of a supplied Teams attendance report. Paste or open one expanded Graph `meetingAttendanceReport` JSON with explicit `attendanceRecords` and `attendanceIntervals`, then optionally enter both UTC segment bounds (blank means whole report). This is not the standard Teams CSV. Confirm the supplied evidence scope, review separate source records and their supporting intervals/gaps, then download all-record JSON or a formula-protected CSV summary. No sign-in, scopes, admin consent, API or license is required for local review; separately authorized acquisition of metadata can require Microsoft Graph permissions, organizer access and tenant policy.
 
