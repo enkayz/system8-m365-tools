@@ -1,0 +1,1275 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "slug": "dlp-scope-matrix",
+      "name": "DLP Scope Matrix",
+      "purpose": "Compare explicitly required workload/audience pairs with declared policy modes and exclusions.",
+      "example": {
+        "requirements": [
+          {
+            "id": "R1",
+            "workload": "sharepoint",
+            "audience": "Finance",
+            "minimumMode": "enforce"
+          }
+        ],
+        "policies": [
+          {
+            "id": "P1",
+            "workload": "sharepoint",
+            "includeAudiences": [
+              "Finance"
+            ],
+            "excludeAudiences": [],
+            "mode": "simulation"
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirements",
+          "policies"
+        ],
+        "properties": {
+          "requirements": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "workload",
+                "audience",
+                "minimumMode"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "workload": {
+                  "enum": [
+                    "exchange",
+                    "sharepoint",
+                    "onedrive",
+                    "teams",
+                    "devices",
+                    "other"
+                  ]
+                },
+                "audience": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "minimumMode": {
+                  "enum": [
+                    "simulation",
+                    "enforce"
+                  ]
+                }
+              }
+            }
+          },
+          "policies": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "workload",
+                "includeAudiences",
+                "excludeAudiences",
+                "mode"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "workload": {
+                  "enum": [
+                    "exchange",
+                    "sharepoint",
+                    "onedrive",
+                    "teams",
+                    "devices",
+                    "other"
+                  ]
+                },
+                "includeAudiences": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "excludeAudiences": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "mode": {
+                  "enum": [
+                    "enforce",
+                    "simulation",
+                    "disabled",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Not effective tenant coverage: no group expansion, administrative-unit resolution, item locations, rule evaluation, licensing or deployment propagation.",
+        "Audience tokens are operator-defined assertions, not Entra identities. No native policy state names accepted automatically."
+      ]
+    },
+    {
+      "slug": "dlp-threshold-review",
+      "name": "DLP Threshold Review",
+      "purpose": "Find count/confidence worksheet overlaps and uncovered regions inside an explicitly entered finite domain.",
+      "example": {
+        "domain": {
+          "minCount": 1,
+          "maxCount": 20
+        },
+        "bands": [
+          {
+            "id": "B1",
+            "classifier": "C1",
+            "minCount": 1,
+            "maxCount": 10,
+            "minConfidence": "low",
+            "maxConfidence": "high",
+            "outcome": "audit"
+          },
+          {
+            "id": "B2",
+            "classifier": "C1",
+            "minCount": 10,
+            "maxCount": 20,
+            "minConfidence": "high",
+            "maxConfidence": "high",
+            "outcome": "block"
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "bands"
+        ],
+        "properties": {
+          "domain": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "minCount",
+              "maxCount"
+            ],
+            "properties": {
+              "minCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              "maxCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              }
+            }
+          },
+          "bands": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "classifier",
+                "minCount",
+                "maxCount",
+                "minConfidence",
+                "maxConfidence",
+                "outcome"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "classifier": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "minCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "maxCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "minConfidence": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "maxConfidence": {
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "outcome": {
+                  "enum": [
+                    "allow",
+                    "block",
+                    "audit"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Pure normalized two-dimensional geometry; not Microsoft matching, confidence-score conversion, SIT detection, unique-instance counting, policy precedence or simulation.",
+        "Worksheet outcome is an annotation only; gaps are within the supplied finite domain, not proof of policy bypass."
+      ]
+    },
+    {
+      "slug": "dlp-test-review",
+      "name": "DLP Test Evidence Review",
+      "purpose": "Compare expected and observed outcome categories for explicitly listed test cases without running a policy.",
+      "example": {
+        "cases": [
+          {
+            "id": "T1",
+            "policy": "P1",
+            "workload": "exchange",
+            "expected": "block",
+            "observed": "audit",
+            "evidenceRef": "run-01/row-2"
+          },
+          {
+            "id": "T2",
+            "policy": "P1",
+            "workload": "exchange",
+            "expected": "allow",
+            "observed": "unavailable",
+            "evidenceRef": null
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cases"
+        ],
+        "properties": {
+          "cases": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "policy",
+                "workload",
+                "expected",
+                "observed",
+                "evidenceRef"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "policy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "workload": {
+                  "enum": [
+                    "exchange",
+                    "sharepoint",
+                    "onedrive",
+                    "teams",
+                    "devices",
+                    "other"
+                  ]
+                },
+                "expected": {
+                  "enum": [
+                    "allow",
+                    "block",
+                    "audit"
+                  ]
+                },
+                "observed": {
+                  "enum": [
+                    "allow",
+                    "block",
+                    "audit",
+                    "unavailable"
+                  ]
+                },
+                "evidenceRef": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Allow/block/audit are mutually exclusive worksheet categories chosen by the operator, not a complete native action model; blocking can also audit in reality.",
+        "No content upload, classifier execution, service test execution, completeness claim, sensitivity/specificity or detection-accuracy verdict. Evidence references are inert text."
+      ]
+    },
+    {
+      "slug": "dlp-exception-review",
+      "name": "DLP Exception Register Review",
+      "purpose": "Review supplied exception ownership, approval and expiry against an explicit review date.",
+      "example": {
+        "asOf": "2026-11-30",
+        "expiringWithinDays": 30,
+        "exceptions": [
+          {
+            "id": "E1",
+            "policy": "P1",
+            "scope": "Finance transfer",
+            "owner": null,
+            "approver": "A1",
+            "approvalDate": "2026-11-01",
+            "startsOn": "2026-11-01",
+            "expiresOn": "2026-11-30"
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asOf",
+          "expiringWithinDays",
+          "exceptions"
+        ],
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "expiringWithinDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 366
+          },
+          "exceptions": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "policy",
+                "scope",
+                "owner",
+                "approver",
+                "approvalDate",
+                "startsOn",
+                "expiresOn"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "policy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "scope": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "owner": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "approver": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "approvalDate": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "startsOn": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "expiresOn": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "An administrative register only; not proof an exclusion/override exists, is approved, or has been removed in Purview.",
+        "Does not read justification text or determine legal approval, risk acceptance or permission to continue."
+      ]
+    },
+    {
+      "slug": "dlp-alert-review",
+      "name": "DLP Alert Metadata Review",
+      "purpose": "Deduplicate supplied alert IDs and separate contradictory metadata before producing severity/policy counts.",
+      "example": {
+        "alerts": [
+          {
+            "source": "purview-prod",
+            "id": "A1",
+            "policy": "P1",
+            "severity": "high",
+            "status": "new"
+          },
+          {
+            "source": "purview-prod",
+            "id": "A1",
+            "policy": "P1",
+            "severity": "low",
+            "status": "resolved"
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alerts"
+        ],
+        "properties": {
+          "alerts": {
+            "type": "array",
+            "maxItems": 2000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "id",
+                "policy",
+                "severity",
+                "status"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "policy": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "severity": {
+                  "enum": [
+                    "high",
+                    "medium",
+                    "low",
+                    "informational",
+                    "unknown"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "new",
+                    "in-progress",
+                    "resolved",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Not event counts: native alert aggregation can combine events; no incident correlation, alert freshness, resolution or notification operations.",
+        "Requires a manually selected source namespace; identifiers from different consoles are never equated automatically. No payload, user, path or message-body fields."
+      ]
+    },
+    {
+      "slug": "sensitivity-label-tree",
+      "name": "Sensitivity Label Structure Review",
+      "purpose": "Review an explicitly classic or modern label hierarchy for dangling parents, cycles and declared sibling-order ambiguity.",
+      "example": {
+        "scheme": "modern",
+        "nodes": [
+          {
+            "id": "G1",
+            "kind": "group",
+            "parent": null,
+            "rank": null,
+            "name": "Confidential"
+          },
+          {
+            "id": "L1",
+            "kind": "label",
+            "parent": "G1",
+            "rank": 1,
+            "name": "Internal"
+          },
+          {
+            "id": "L2",
+            "kind": "label",
+            "parent": "G1",
+            "rank": 1,
+            "name": "Restricted"
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scheme",
+          "nodes"
+        ],
+        "properties": {
+          "scheme": {
+            "enum": [
+              "classic",
+              "modern"
+            ]
+          },
+          "nodes": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "kind",
+                "parent",
+                "rank",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "kind": {
+                  "enum": [
+                    "label",
+                    "group"
+                  ]
+                },
+                "parent": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "rank": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Classic parent labels and modern label groups differ; never infer scheme from dates or treat a group as an applied label.",
+        "No effective sensitivity, auto-label winner, justification behavior, encryption, scope compatibility or Microsoft priority-validator claims; only entered sibling order is reviewed."
+      ]
+    },
+    {
+      "slug": "label-publication-review",
+      "name": "Label Publication Mapping Review",
+      "purpose": "Compare required audience/label pairs with explicit publication mappings and exclusions.",
+      "example": {
+        "required": [
+          {
+            "id": "R1",
+            "audience": "Finance",
+            "label": "L2"
+          }
+        ],
+        "knownLabels": [
+          "L1",
+          "L2"
+        ],
+        "publications": [
+          {
+            "id": "PUB1",
+            "labels": [
+              "L1"
+            ],
+            "audiences": [
+              "Finance"
+            ],
+            "excludeAudiences": [],
+            "state": "enabled"
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "required",
+          "knownLabels",
+          "publications"
+        ],
+        "properties": {
+          "required": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "audience",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "audience": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              }
+            }
+          },
+          "knownLabels": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "publications": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "labels",
+                "audiences",
+                "excludeAudiences",
+                "state"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "labels": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "audiences": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "excludeAudiences": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                },
+                "state": {
+                  "enum": [
+                    "enabled",
+                    "disabled",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "No group expansion, licensing, propagation, application/client scope, default/mandatory label setting, actual visibility or effective publication calculation.",
+        "Labels are exact IDs; no automatic inheritance of parent/group membership or policy priority."
+      ]
+    },
+    {
+      "slug": "retention-schedule-review",
+      "name": "Retention Schedule Duration Review",
+      "purpose": "Compare entered retention durations with business minimum/maximum day bounds for the same declared trigger.",
+      "example": {
+        "requirements": [
+          {
+            "id": "B1",
+            "recordClass": "Supplier records",
+            "trigger": "contract-ended",
+            "minimumDays": 365,
+            "maximumDays": 730
+          }
+        ],
+        "schedules": [
+          {
+            "id": "S1",
+            "requirementId": "B1",
+            "trigger": "contract-ended",
+            "mode": "finite",
+            "days": 180
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirements",
+          "schedules"
+        ],
+        "properties": {
+          "requirements": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "recordClass",
+                "trigger",
+                "minimumDays",
+                "maximumDays"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "recordClass": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "trigger": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "minimumDays": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "maximumDays": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "schedules": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "requirementId",
+                "trigger",
+                "mode",
+                "days"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "requirementId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "trigger": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "mode": {
+                  "enum": [
+                    "finite",
+                    "indefinite",
+                    "unknown"
+                  ]
+                },
+                "days": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "No legal compliance, record deletion date, native calendar-year conversion, retention precedence, hold/eDiscovery, event occurrence or effective tenant retention determination.",
+        "Business bounds must be supplied and justified externally. Indefinite with no maximum is not blanket compliance or a finite numeric duration."
+      ]
+    },
+    {
+      "slug": "purview-classifier-dependencies",
+      "name": "Purview Classifier Dependency Review",
+      "purpose": "Trace declared rule-to-classifier and classifier-to-resource dependencies for missing references and change-impact paths.",
+      "example": {
+        "nodes": [
+          {
+            "id": "R1",
+            "kind": "rule"
+          },
+          {
+            "id": "C1",
+            "kind": "classifier"
+          },
+          {
+            "id": "K1",
+            "kind": "resource"
+          }
+        ],
+        "edges": [
+          {
+            "fromId": "R1",
+            "toId": "C1"
+          },
+          {
+            "fromId": "C1",
+            "toId": "K-missing"
+          }
+        ],
+        "changedIds": [
+          "C1"
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nodes",
+          "edges",
+          "changedIds"
+        ],
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "kind"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "kind": {
+                  "enum": [
+                    "rule",
+                    "classifier",
+                    "pattern",
+                    "resource"
+                  ]
+                }
+              }
+            }
+          },
+          "edges": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fromId",
+                "toId"
+              ],
+              "properties": {
+                "fromId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "toId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              }
+            }
+          },
+          "changedIds": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Custom dependency inventory, not native XML/regex import or classifier execution. No credential values, keyword dictionaries, regex bodies or training content accepted.",
+        "No content-detection, native support, safe deletion or full tenant dependency claim. Built-ins/external resources omitted from the inventory appear unresolved, not nonexistent."
+      ]
+    },
+    {
+      "slug": "dlp-rollout-checklist",
+      "name": "DLP Rollout Evidence Checklist",
+      "purpose": "Review owner, approval, tests and rollback evidence for an explicitly ordered policy rollout plan.",
+      "example": {
+        "asOf": "2026-11-30",
+        "stages": [
+          {
+            "id": "S1",
+            "policy": "P1",
+            "sequence": 1,
+            "stage": "simulation",
+            "owner": "O1",
+            "approver": "A1",
+            "approvedOn": "2026-11-29",
+            "testState": "pass",
+            "testRef": "test-run-1",
+            "rollbackRef": null,
+            "decision": "approved"
+          }
+        ]
+      },
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asOf",
+          "stages"
+        ],
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "stages": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "policy",
+                "sequence",
+                "stage",
+                "owner",
+                "approver",
+                "approvedOn",
+                "testState",
+                "testRef",
+                "rollbackRef",
+                "decision"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "policy": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "sequence": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "stage": {
+                  "enum": [
+                    "simulation",
+                    "pilot",
+                    "enforcement"
+                  ]
+                },
+                "owner": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "approver": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "approvedOn": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "testState": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "unavailable"
+                  ]
+                },
+                "testRef": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "rollbackRef": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "decision": {
+                  "enum": [
+                    "not-recorded",
+                    "approved",
+                    "rejected"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "Checklist completeness is not approval, test authenticity, rollout safety, effective policy state or rollback feasibility. References are inert text with no fetch.",
+        "Simulation/pilot/enforcement are worksheet stages, not exact native enum values. No tenant changes, scheduling or policy execution."
+      ]
+    }
+  ]
+}

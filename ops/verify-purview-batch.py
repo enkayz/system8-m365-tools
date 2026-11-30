@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Run the complete programme suite with isolated batch evidence."""
+import json, os, pathlib, re, subprocess, sys
+R=pathlib.Path(__file__).resolve().parents[1]
+E=R/'receipts/purview-batch-20261130'
+label=sys.argv[1]
+origin=sys.argv[2].rstrip('/')
+work=E/(label+'-suite');work.mkdir(exist_ok=False)
+for date in ['2026-11-19','2026-11-21','2026-11-22','2026-11-23']:
+ (work/'receipts'/date).mkdir(parents=True,exist_ok=True)
+pairs=[('TOOL_URL','permission-change-review'),('LICENSE_TOOL_URL','license-assignment-reconcile'),('PATH_BUDGET_TOOL_URL','sharepoint-path-budget'),('DNS_TOOL_URL','mail-dns-cutover'),('ALIAS_TOOL_URL','exchange-alias-claims'),('CHANGE_WINDOW_TOOL_URL','change-window-review'),('CREDENTIAL_TOOL_URL','credential-coverage'),('FORWARDING_TOOL_URL','forwarding-route-review'),('ATTENDANCE_TOOL_URL','teams-attendance-segment'),('BATCH_TOOL_URL','batch-response-review')]
+env=dict(os.environ,**{key:origin+'/tools/'+slug+'/' for key,slug in pairs},ALIAS_EVIDENCE_DIR=str(work/'alias-evidence'),CHANGE_WINDOW_EVIDENCE_DIR=str(work/'window-evidence'),CREDENTIAL_EVIDENCE_DIR=str(work/'credential-evidence'),FORWARDING_EVIDENCE_DIR=str(work/'forwarding-evidence'),ATTENDANCE_EVIDENCE_DIR=str(work/'attendance-evidence'),BATCH_EVIDENCE_DIR=str(work/'batch-evidence'),DNS_EVIDENCE_ID=label,PURVIEW_ORIGIN=origin,PURVIEW_EVIDENCE_DIR=str(work/'purview-evidence'))
+args=['node','--test',*map(str,sorted((R/'tests').glob('*.test.mjs')))]
+p=subprocess.run(args,cwd=work,env=env,capture_output=True,text=True)
+log=p.stdout+p.stderr;(E/(label+'-full.log')).write_text(log)
+counts={name:int(re.search(r'^# '+name+r' (\d+)$',log,re.M).group(1)) for name in ['tests','pass','fail','skipped']}
+result={'command':args,'cwd':str(work),'origin':origin,'exit':p.returncode,'counts':counts}
+(E/(label+'-results.json')).write_text(json.dumps(result,indent=2))
+print(json.dumps(result,indent=2))
+assert p.returncode==0 and counts['tests']==counts['pass'] and counts['fail']==counts['skipped']==0

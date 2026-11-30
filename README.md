@@ -2,6 +2,14 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Purview and DLP — on-demand batch 1.0.0 (2026-11-30)
+
+Ten additional browser-local worksheets: DLP scope matrix, threshold bands, expected/observed test evidence, exception register, alert metadata, sensitivity-label structure, label publication mappings, retention duration bounds, classifier dependencies and rollout evidence. This separately requested batch does not replace the daily tool slot.
+
+Open the tool, load its labelled synthetic example or supply your own custom worksheet JSON, review and explicitly download JSON or protected CSV. These inputs are not native Purview exports; no adapter, sign-in, consent, tenant access or policy changes are included. Results describe supplied metadata, not policy simulation, effective coverage, approval authenticity, licensing or legal compliance. All data stays in page memory; exports contain internal metadata and persist on your device. Detailed format and limits: `docs/purview-batch.md` and each tool’s downloadable schema.
+
+Complete programme verification: `python ops/verify-purview-batch.py <unique-label> http://127.0.0.1:3391`. Start a local static server on that origin first. The runner supplies all legacy per-tool URLs and fresh evidence paths plus `PURVIEW_ORIGIN` and `PURVIEW_EVIDENCE_DIR`. Browser binaries remain a separately installed test prerequisite. No real-tenant operations are tested.
+
 ## Graph Batch Response Review — 1.0.0 (2026-11-30)
 
 Match individual Microsoft Graph batch responses to their requests and inspect missing, failed and dependent results. Paste or open one original batch request JSON and its corresponding response JSON, then select Review batch. Review HTTP evidence in original request order, select any request to inspect direct/transitive declared ancestors, and download all rows as normalized JSON or protected CSV. No sign-in, scopes, consent, API or license is needed for local review; obtaining batch evidence remains separately authorized work in your own client.
