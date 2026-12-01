@@ -2,6 +2,14 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Room Turnaround Review — 1.0.0 (2026-12-01)
+
+Inspect meeting, setup and reset collisions in a supplied room schedule. Paste or open custom UTF-8 CSV with exact `Room,EventId,StartUtc,EndUtc,SetupMinutes,ResetMinutes` columns, confirm the supplied-occurrence scope, then select Review schedule. Inspect same-room conflict pairs and their setup/meeting/reset intersections; filter or page evidence and download every normalized row and pair as JSON or protected typed CSV. No sign-in, permission, consent, API or additional license is required for local review.
+
+This is not a native Outlook export or live calendar connection. Obtain and reshape authorized metadata separately into individual active expanded occurrences. Labels are exact case-sensitive keys; times are exact UTC minutes in2000–2099, with meetings up to7days and setup/reset allowances0–1440minutes.1–500rows/1MiB and10000conflict-pair limits fail closed. Touching boundaries do not overlap. Pair minutes must not be summed as room downtime. No recurrence/status inference, resolved room identity, staffing/equipment checks, availability, booking action or approval. Inputs stay in page memory; exports contain internal labels/times. Clear/reload does not erase original files/downloads. Contract/changelog: `docs/room-turnaround-review.md`.
+
+Browser tests require `ROOM_TOOL_URL` and a fresh absolute `ROOM_EVIDENCE_DIR`; `PLAYWRIGHT_MODULE` and `PLAYWRIGHT_EXECUTABLE` override local browser prerequisites. The complete programme runner `python ops/verify-20261201.py <unique-label> http://127.0.0.1:3393` supplies all per-tool URLs and evidence directories; start a static preview first. Actual tenant operations remain outside these local tests.
+
 ## Purview and DLP — on-demand batch 1.0.0 (2026-11-30)
 
 Ten additional browser-local worksheets: DLP scope matrix, threshold bands, expected/observed test evidence, exception register, alert metadata, sensitivity-label structure, label publication mappings, retention duration bounds, classifier dependencies and rollout evidence. This separately requested batch does not replace the daily tool slot.

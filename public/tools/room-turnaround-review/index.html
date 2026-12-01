@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="referrer" content="no-referrer">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+ <title>Room Turnaround Review · System8</title>
+ <link rel="stylesheet" href="style.css">
+ <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to schedule</a>
+<header><span class="brand">System8</span><span>Microsoft 365 tools</span><a href="/tools/">All tools</a></header>
+<main id="main" tabindex="-1">
+ <h1>Room Turnaround Review</h1>
+ <p class="purpose">Inspect meeting, setup and reset collisions in a supplied room schedule.</p>
+ <p class="custody">Local processing · No account, permissions, admin consent or additional license needed. No schedule upload.</p>
+ <section class="workspace" aria-labelledby="input-heading">
+  <h2 id="input-heading">Supply a schedule</h2>
+  <label for="schedule">Schedule CSV <span>— paste here or choose a file below</span></label>
+  <textarea id="schedule" rows="6" spellcheck="false" autocomplete="off" aria-describedby="input-help example-line error" placeholder="Room,EventId,StartUtc,EndUtc,SetupMinutes,ResetMinutes"></textarea>
+  <p class="help" id="input-help">Custom UTF-8 CSV, not a native Outlook export. Exact header shown above; 1–500 rows, up to 1 MiB. UTC minutes only. Use room and event labels, not subjects or attendees.</p>
+  <p class="help" id="example-line">Example row: <code>North,A,2026-12-01T09:00Z,2026-12-01T10:00Z,10,15</code></p>
+  <div class="import-actions"><div><label for="schedule-file">Choose CSV file</label><input type="file" id="schedule-file" accept=".csv,text/csv"></div><button type="button" id="example">Load synthetic example</button><button type="button" id="template">Download CSV template</button></div>
+  <p class="help" id="source-status" role="status">No schedule supplied.</p>
+  <details class="input-rules"><summary>Column rules</summary><p class="help">Room and EventId are exact, case-sensitive labels of 1–128 UTF-16 code units. No edge whitespace, controls or invisible format characters; nothing is trimmed or repaired. Each (Room,EventId) must be unique. Quote labels containing commas or quotes; double embedded quotes. No multiline fields or blank data rows.</p><p class="help">StartUtc and EndUtc: exact YYYY-MM-DDTHH:mmZ, valid dates in 2000–2099, end after start, at most 7 days. SetupMinutes and ResetMinutes: integers 0–1440, no leading zeros except 0. One optional UTF-8 BOM and one final newline are accepted.</p></details>
+  <label class="check" for="scope"><input type="checkbox" id="scope"><span>I am reviewing only the supplied individual active, expanded occurrences. Calendar completeness is unknown; this does not analyse a live calendar, recurrence, booking status or staffing.</span></label>
+  <div class="actions"><button type="button" class="primary" id="review" disabled>Review schedule</button><button type="button" id="clear">Clear local data</button></div>
+  <p id="error" class="error" role="alert"></p>
+ </section>
+ <section id="results" class="workspace results" hidden aria-labelledby="results-heading">
+  <h2 id="results-heading" tabindex="-1">Schedule review</h2>
+  <p id="summary"></p>
+  <p class="help">Supplied evidence only, not room availability or booking approval. Touching boundaries do not overlap. Pair minutes measure each occupied intersection; <strong>do not sum them as room downtime</strong>. Scroll tables horizontally to inspect all columns.</p>
+  <div class="filters"><div><label for="room-filter">Room</label><select id="room-filter"><option value="all">All rooms</option></select></div><div><label for="kind-filter">Conflict type</label><select id="kind-filter"><option value="all">All conflicts</option><option value="meeting-overlap">Meeting overlap</option><option value="buffer-only">Buffer-only</option></select></div></div>
+  <p class="help" id="pair-count" role="status"></p>
+  <div id="pairs"></div>
+  <div class="pagination"><button type="button" id="pair-prev">Previous pairs</button><span id="pair-page"></span><button type="button" id="pair-next">Next pairs</button></div>
+  <details class="evidence"><summary>Normalized source rows</summary><p class="help">Source row numbers include the header as row 1. Occupied bounds include setup before and reset after the meeting. Up to 100 rows per page; exports contain every row.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Normalized source evidence, scroll horizontally"><table><caption>Supplied row evidence · all times UTC</caption><thead><tr><th scope="col">Source row</th><th scope="col">Room</th><th scope="col">EventId</th><th scope="col">StartUtc</th><th scope="col">EndUtc</th><th scope="col">Setup min</th><th scope="col">Reset min</th><th scope="col">Occupied start</th><th scope="col">Occupied end</th></tr></thead><tbody id="source-rows"></tbody></table></div><div class="pagination"><button type="button" id="row-prev">Previous rows</button><span id="row-page"></span><button type="button" id="row-next">Next rows</button></div></details>
+ </section>
+ <section class="handoff" aria-labelledby="export-heading"><h2 id="export-heading">Keep the review</h2><p class="help">Downloads include all rows, conflict pairs and phase intersections, regardless of filters or page. They contain internal labels and times. CSV uses row/pair/phase records and prefixes formula-like labels with an apostrophe; JSON preserves exact labels.</p><div class="actions"><button type="button" id="download-json" disabled>Download complete JSON</button><button type="button" id="download-csv" disabled>Download complete CSV</button></div></section>
+ <details class="data-details"><summary>Scope and data handling</summary><p>No Microsoft sign-in, Graph access, API, admin consent or additional license is required for this local review. Obtaining and reshaping schedule metadata needs separate authorization. No secrets, tenant credentials or personal meeting content are requested.</p><p>Inputs and results stay in page memory. No storage, analytics, content upload or external data destination is used. Static hosting receives ordinary page and asset request metadata. Clear or reload discards this page’s data, not original files or prior downloads. No tenant changes are made, so there is no tenant rollback.</p><p>This tool does not expand recurrence, resolve room identities, infer cancellations or tentative status, check staff/equipment across rooms, or enforce bookings. Microsoft Bookings already supports before/after buffers. At most 10,000 conflict pairs are accepted; a larger result is blocked in full, not truncated.</p></details>
+ <noscript><p class="error">Enable JavaScript to review CSV locally. No data has been processed.</p></noscript>
+ <footer>System8 · Room Turnaround Review 1.0.0 · Review supplied evidence only</footer>
+</main>
+</body>
+</html>
