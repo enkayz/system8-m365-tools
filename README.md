@@ -2,9 +2,9 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/. The S8 PowerShell examples are separately operated, read-only Graph scripts; browser worksheets remain local and need no tenant sign-in.
 
-## S8 PowerShell examples — preview 1.1.0 (2026-12-01)
+## S8 PowerShell examples — preview 1.1.1 (2026-12-03)
 
-`public/tools/s8-examples/` provides the checksum-verified Windows install/configure command, an attributed PnP community licence-capacity script, and original assignment/permission exports for the existing review tools. Every assessment imports S8.M365 >=1.1.0. Read `docs/s8-examples.md` for schemas, limits, permissions and attribution. Native Windows and live customer-tenant acceptance remain pending; source publication alone does not establish site deployment.
+`public/tools/s8-examples/` provides the checksum-verified Windows install/configure command, an attributed PnP community licence-capacity script, and original assignment/permission exports for the existing review tools. Every assessment imports S8.M365 >=1.1.1. Read `docs/s8-examples.md` for schemas, limits, permissions and attribution. Native Windows and live customer-tenant acceptance remain pending; source publication alone does not establish site deployment.
 
 ## Purview and DLP — on-demand batch 1.0.0 (2026-11-30)
 

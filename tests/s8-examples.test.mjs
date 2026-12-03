@@ -11,17 +11,17 @@ const pwsh=process.env.S8_TEST_PWSH;
 assert.ok(pwsh,'S8_TEST_PWSH must select an installed test runtime');
 const scripts=join(root,'public/tools/s8-examples');
 const tenant='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',client='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
-function runScript(name,args=[],fixture={},expectFailure=false) {
+function runScript(name,args=[],fixture={},expectFailure=false,tenantOnly=false) {
  const dir=mkdtempSync(join(tmpdir(),'s8-example-'));
  try {
-  const module=join(dir,'S8.M365','1.1.0');mkdirSync(module,{recursive:true});
-  writeFileSync(join(module,'S8.M365.psd1'),`@{RootModule='S8.M365.psm1';ModuleVersion='1.1.0';GUID='cccccccc-cccc-cccc-cccc-cccccccccccc';FunctionsToExport=@('Connect-S8Graph','Get-S8GraphCollection')}`);
+  const module=join(dir,'S8.M365','1.1.1');mkdirSync(module,{recursive:true});
+  writeFileSync(join(module,'S8.M365.psd1'),`@{RootModule='S8.M365.psm1';ModuleVersion='1.1.1';GUID='cccccccc-cccc-cccc-cccc-cccccccccccc';FunctionsToExport=@('Connect-S8Graph','Get-S8GraphCollection')}`);
   writeFileSync(join(module,'S8.M365.psm1'),`Set-StrictMode -Version Latest
-function Connect-S8Graph {param([string[]]$Scopes,[string]$TenantId,[string]$ClientId,[switch]$DeviceCode) [pscustomobject]@{TenantId=$TenantId;ClientId=$ClientId}}
+function Connect-S8Graph {param([string[]]$Scopes,[string]$TenantId,[string]$ClientId,[switch]$DeviceCode) if($env:S8_EXAMPLE_TENANT_ONLY -eq '1'){if($PSBoundParameters.ContainsKey('ClientId')){throw 'tenant-only example passed ClientId'};if($TenantId -ne $env:S8_EXAMPLE_TENANT){throw 'tenant-only example lost tenant'}};[pscustomobject]@{TenantId=$TenantId;ClientId=$ClientId}}
 function Get-S8GraphCollection {param([string]$Uri) $data=Get-Content -LiteralPath $env:S8_EXAMPLE_FIXTURE -Raw|ConvertFrom-Json; if($data.PSObject.Properties['race'] -and $data.race){[IO.File]::WriteAllText($env:S8_EXAMPLE_OUTPUT,'SENTINEL')}; if($Uri -match '/subscribedSkus'){ $data.skus }elseif($Uri -match '/users'){ $data.users }elseif($Uri -match '/applications'){ $data.apps }else{throw 'unexpected URI'}}
 Export-ModuleMember -Function Connect-S8Graph,Get-S8GraphCollection`);
   const fixturePath=join(dir,'fixture.json'),out=join(dir,'out');writeFileSync(fixturePath,JSON.stringify({skus:[],users:[],apps:[],...fixture}));
-  const result=spawnSync(pwsh,['-NoProfile','-File',join(scripts,name),'-TenantId',tenant,'-ClientId',client,...args,'-OutputPath',out],{env:{...process.env,PSModulePath:dir,S8_EXAMPLE_FIXTURE:fixturePath,S8_EXAMPLE_OUTPUT:out},encoding:'utf8',timeout:20000});
+  const result=spawnSync(pwsh,['-NoProfile','-File',join(scripts,name),'-TenantId',tenant,...(tenantOnly?[]:['-ClientId',client]),...args,'-OutputPath',out],{env:{...process.env,PSModulePath:dir,S8_EXAMPLE_FIXTURE:fixturePath,S8_EXAMPLE_OUTPUT:out,S8_EXAMPLE_TENANT_ONLY:tenantOnly?'1':'0',S8_EXAMPLE_TENANT:tenant},encoding:'utf8',timeout:20000});
   if(expectFailure){assert.notEqual(result.status,0,'expected rejection');if(expectFailure==='preserve')assert.equal(readFileSync(out,'utf8'),'SENTINEL');else assert.equal(existsSync(out),false,'failed export must not leave output');return {text:result.stderr};}
   assert.equal(result.status,0,result.stderr||result.stdout);
   const text=readFileSync(out,'utf8');return {json:name==='Export-S8LicenseAssignments.ps1'?null:JSON.parse(text),text};
@@ -87,4 +87,8 @@ test('setup command is pinned and catalogue publishes its exact release identifi
  const command=readFileSync(join(scripts,'Install-S8.ps1'),'utf8');assert.ok(command.includes(metadata.sourceCommit));assert.ok(command.includes(metadata.archiveSha256));assert.doesNotMatch(command,/\|\s*iex|\/main\//i);assert.ok(command.includes('Get-FileHash'));
  assert.equal(metadata.windowsAcceptance,'pending');assert.equal(metadata.liveTenantAcceptance,'pending');
  const html=readFileSync(join(scripts,'index.html'),'utf8');assert.ok(html.includes('id="install-command"'));assert.ok(html.includes(metadata.sourceCommit));
+});
+
+test('all examples support tenant-only login without passing a custom client ID',()=>{
+ for(const [name,args,fixture] of [['Get-S8LicenseCapacity.ps1',[],{}],['Export-S8LicenseAssignments.ps1',[],{}],['Export-S8PermissionManifest.ps1',['-AppId',client],{apps:[{appId:client,requiredResourceAccess:[]}]}]])runScript(name,args,fixture,false,true);
 });

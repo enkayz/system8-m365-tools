@@ -11,7 +11,7 @@ $requiredScopes = @('Application.Read.All')
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-Import-Module S8.M365 -MinimumVersion 1.1.0 -ErrorAction Stop
+Import-Module S8.M365 -MinimumVersion 1.1.1 -ErrorAction Stop
 $connection = @{ Scopes = $requiredScopes; DeviceCode = $DeviceCode }
 if ($TenantId) { $connection.TenantId = $TenantId }
 if ($ClientId) { $connection.ClientId = $ClientId }
