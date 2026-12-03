@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="referrer" content="no-referrer">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+ <title>Handoff Workback Calendar · System8</title>
+ <link rel="stylesheet" href="style.css">
+ <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to planner</a>
+<header><span class="brand">System8</span><span>Microsoft 365 tools</span><a href="/tools/">All tools</a></header>
+<main id="main" tabindex="-1">
+ <h1>Handoff Workback Calendar</h1>
+ <p class="purpose">Plan sequential handoffs backwards from a deadline using each stage’s working days.</p>
+ <p class="custody">Local calculation · No sign-in, permissions, admin consent or additional license required.</p>
+ <section class="workspace" aria-labelledby="plan-heading">
+  <h2 id="plan-heading">Set the deadline and stages</h2>
+  <div class="project-fields">
+   <div><label for="title">Project title</label><input id="title" type="text" maxlength="80" autocomplete="off" aria-describedby="label-help error"></div>
+   <div><label for="deadline">Required date <span>— YYYY-MM-DD</span></label><input id="deadline" type="text" inputmode="numeric" maxlength="32" placeholder="YYYY-MM-DD" autocomplete="off" aria-describedby="date-help error"></div>
+  </div>
+  <p class="help" id="date-help">Years 2000–2099. The final stage works strictly before this date. <strong>The deadline itself is not counted or exported as an event.</strong></p>
+  <p class="help" id="label-help">Titles and stage labels: 1–80 characters, no edge spaces or control characters.</p>
+  <h3>Stages in execution order</h3>
+  <p class="help">First stage first, final handoff last. Each stage finishes before the next stage’s first counted date. Calendars are independent; no overlap or parallel work is scheduled.</p>
+  <p class="help" id="stage-rules">Each stage: 1–30 working days. Maximum 10 stages and 300 allocated days in total.</p>
+  <p class="help" id="closure-rules">Closures: up to 300 real dates per stage, one per line. No blank lines, spaces or trailing newline; up to 3,299 characters. Duplicate entries exclude a date only once.</p>
+  <div id="stages" tabindex="-1"></div>
+  <div class="actions"><button id="add-stage" type="button">Add stage</button><button id="example" type="button">Load labelled example</button></div>
+  <p id="edit-status" role="status" class="help">No plan reviewed yet.</p>
+  <div class="actions"><button id="review" class="primary" type="button">Review workback</button><button id="clear" type="button">Clear local data</button></div>
+  <p id="error" role="alert" class="error"></p>
+ </section>
+ <section id="results" class="workspace results" hidden aria-labelledby="results-heading">
+  <h2 id="results-heading" tabindex="-1">Workback review</h2>
+  <p id="summary"></p>
+  <p class="help">Dates only, not hours or timezones. This is not a capacity, availability or compliance check, and it does not access live Planner or a Microsoft 365 tenant. Expand each stage to inspect every counted and skipped date. Scroll audit tables horizontally on narrow screens.</p>
+  <div id="stage-results"></div>
+ </section>
+ <section class="handoff" aria-labelledby="export-heading">
+  <h2 id="export-heading">Keep the handoff</h2>
+  <p class="help">Downloads contain the entered plan, internal labels and dates. JSON preserves exact labels and the full audit. Typed CSV includes plan, stage and date records; formula-like text is prefixed with an apostrophe. These are custom review formats, not native Planner or Outlook exports or imports.</p>
+  <div class="actions"><button id="download-json" type="button" disabled>Download complete JSON</button><button id="download-csv" type="button" disabled>Download complete CSV</button></div>
+  <h3>Calendar notes (.ics)</h3>
+  <p class="help" id="calendar-help">One all-day, free (transparent) note per counted date only; no deadline event, invitations, attendees, reminders or booking changes. Outlook import has not been tested. Test in a separate Outlook calendar before using the plan. Repeated imports can create duplicate events, even with unchanged IDs; a new review creates new IDs. There is no automatic rollback. Remove test entries or the separate test calendar yourself; do not delete an existing calendar to undo an import.</p>
+  <label class="check" for="calendar-confirm"><input id="calendar-confirm" type="checkbox" disabled aria-describedby="calendar-help"><span>I will test this file in a separate Outlook calendar and check its dates before using it.</span></label>
+  <div class="actions"><button id="download-ics" type="button" disabled>Download counted-date notes (.ics)</button></div>
+  <p id="download-status" class="help" role="status"></p>
+ </section>
+ <details class="data-details"><summary>Scope, permissions and data handling</summary>
+  <p>No Microsoft sign-in, API access, permissions, admin consent or license is needed for local calculation. Nothing reads or changes a tenant, Planner plan or calendar. This tool does not account for hours, timezones, parallel work, capacity, staffing or unentered closures.</p>
+  <p>Inputs and results stay in page memory. No browser storage, analytics, content upload or external data destination is used. Static hosting still receives ordinary page and asset request metadata. Clear or reload discards this page’s data, not original files, previous downloads or imported calendar entries.</p>
+  <p>Use 1–10 stages, 1–30 working days each and at most 300 allocated days in total. Choose at least one weekday for each stage. Enter at most 300 closure dates per stage; duplicates count toward the entry limit but exclude a date only once. Dates must be real Gregorian dates in 2000–2099, without spaces, blank lines or a trailing newline. The complete search is bounded to 3,660 calendar days and cannot start before 2000-01-01. All dates are reviewed; nothing is silently truncated.</p>
+ </details>
+ <noscript><p class="error">Enable JavaScript to calculate locally. No plan has been processed.</p></noscript>
+ <footer>System8 · Handoff Workback Calendar 1.0.0 · <a href="https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-03/public/tools/handoff-workback-calendar" rel="noopener noreferrer">Source</a></footer>
+</main>
+</body>
+</html>

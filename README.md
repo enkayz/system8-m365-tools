@@ -2,6 +2,14 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Handoff Workback Calendar — 1.0.0 (2026-12-03)
+
+Plan sequential handoffs backwards from a deadline using each stage’s working days. Enter a title and required date, then stages in execution order with separate weekdays and closure dates. Select Review workback to inspect counted and skipped dates. Download the complete JSON/typed CSV or an all-day, free calendar-note file. Each stage finishes strictly before the next stage starts; the deadline is never counted or exported. No sign-in, permissions, consent or additional license for local planning.
+
+1–10 stages,1–30 working days each, up to300 allocated dates. Exact Gregorian dates2000–2099, at least one weekday/stage, up to300 entered closures/stage; strict lower bound2000-01-01 and3660-calendar-day search cap. No hours, timezones, parallel work, staffing/capacity or live availability. Page-memory only, no upload/storage/tenant/calendar operations. Downloads contain internal plan labels and dates. ICS import into Outlook is untested: test in a separate calendar first; repeated imports can duplicate entries and there is no automatic rollback. No invitations, attendees or reminders. Full contract, setup and changelog: `docs/handoff-workback-calendar.md`.
+
+Browser tests use `HANDOFF_TOOL_URL` and a fresh absolute `HANDOFF_EVIDENCE_DIR`. Run the complete programme using `python ops/verify-20261203.py <unique-label> http://127.0.0.1:3394` after starting a static preview; it sets all per-tool URL/evidence variables. Playwright/Chromium are separately installed test prerequisites, not runtime dependencies. No real Outlook/tenant testing is claimed.
+
 ## Room Turnaround Review — 1.0.0 (2026-12-01)
 
 Inspect meeting, setup and reset collisions in a supplied room schedule. Paste or open custom UTF-8 CSV with exact `Room,EventId,StartUtc,EndUtc,SetupMinutes,ResetMinutes` columns, confirm the supplied-occurrence scope, then select Review schedule. Inspect same-room conflict pairs and their setup/meeting/reset intersections; filter or page evidence and download every normalized row and pair as JSON or protected typed CSV. No sign-in, permission, consent, API or additional license is required for local review.
