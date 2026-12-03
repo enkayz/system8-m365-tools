@@ -2,6 +2,19 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Copilot Studio — on-demand collection 1.0.0 (2026-12-03)
+
+Collection: https://365.system8.com.au/tools/copilot-studio/ . Four separately requested tools, not an additional daily slot or schedule:
+
+- Deployment Settings Editor: native PAC deployment-settings import and structured non-secret editing. Native JSON downloads have no custom envelope. Blank values are visible unset drafts, not deployment readiness. Details: `docs/copilot-settings.md`.
+- Environment Configuration Review: multi-target mapping for one declared release, difference reasons, per-target native settings and custom review matrix/bundle. Supplied configuration is not live inventory or verified connection ownership. Details: `docs/copilot-environments.md`.
+- Agent Operations Builder: literal-safe Bash command file for PAC list/status/clone/extract-template/local pack. Default plan invokes no PAC; explicit execution and operator identity acknowledgment for remote reads. No cloud mutations. Details: `docs/copilot-operations.md`.
+- Authentication and Channel Configuration: conditional secure configuration path with compatibility blockers and a resumable operator revalidation record. Custom handoffs are not Studio imports; no secrets/tokens or shared gateway. Details: `docs/copilot-auth.md`.
+
+All are browser-local; no sign-in, tenant access, additional license or permission for authoring. Applying configuration or operator commands requires separate customer authorization, product access and compatible tools. Native settings lack secret-type metadata: supply only non-secret values and handle Azure Key Vault secret references through the documented native path separately. No authenticated PAC, Studio or tenant verification is claimed. Ordinary hosting request metadata only; no content uploads/storage/analytics/runtime CDN. Clear/reload cannot erase earlier downloads.
+
+Reproduce full suite: `python ops/verify-copilot-batch.py <fresh-label> http://127.0.0.1:3395` after starting a loopback static server. The runner supplies every incumbent per-tool URL and fresh absolute evidence directory plus COPILOT_ORIGIN/COPILOT_EVIDENCE_DIR. Node/Bash/Python and separately installed Playwright/Chromium are test prerequisites, not production dependencies. Real command parsing/execution tests use an isolated mock PAC and must not be described as tenant tests. Source publication is isolated to `copilot-studio-batch-20261203`, based on verified production source; unrelated main work is not adopted.
+
 ## Handoff Workback Calendar — 1.0.0 (2026-12-03)
 
 Plan sequential handoffs backwards from a deadline using each stage’s working days. Enter a title and required date, then stages in execution order with separate weekdays and closure dates. Select Review workback to inspect counted and skipped dates. Download the complete JSON/typed CSV or an all-day, free calendar-note file. Each stage finishes strictly before the next stage starts; the deadline is never counted or exported. No sign-in, permissions, consent or additional license for local planning.
