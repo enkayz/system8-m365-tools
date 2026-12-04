@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "toolVersion": "1.0.0",
+  "example": true,
+  "filters": {"currency":"AUD","basis":"gross","from":null,"to":null,"query":""},
+  "lines": [
+    {"id":"example-line-1","invoiceRef":"EXAMPLE-001","lineRef":"1","product":"Microsoft 365 E3","sku":"SPE_E3","currency":"AUD","net":"100.01","tax":"10.00","gross":"110.01","invoiceDate":"2026-11-30","department":"Operations","supplier":"Example supplier"},
+    {"id":"example-credit-1","invoiceRef":"EXAMPLE-CREDIT-001","lineRef":"1","product":"Microsoft 365 E3","sku":"SPE_E3","currency":"AUD","net":"-10.01","tax":"-1.00","gross":"-11.01","invoiceDate":"2026-12-01","department":"Operations","supplier":"Example supplier"},
+    {"id":"example-unpriced-1","invoiceRef":"EXAMPLE-002","lineRef":"1","product":"Unspecified add-on","currency":"AUD","net":null,"tax":null,"gross":null,"invoiceDate":"2026-12-01"}
+  ],
+  "contracts": [
+    {"id":"example-contract-1","product":"Microsoft 365 E3","sku":"SPE_E3","currency":"AUD","quantity":"5","unitPrice":"20","taxBasis":"net","pricePeriod":"month","billingFrequency":"monthly","commitment":"annual","renewalDate":"2027-01-31","deadline":"2027-01-01"}
+  ],
+  "allocations": [
+    {"lineId":"example-line-1","basis":"gross","mode":"weight","shares":[{"id":"operations","label":"Operations","value":"2"},{"id":"finance","label":"Finance","value":"1"}]}
+  ],
+  "scenarios": [
+    {"id":"example-scenario-1","name":"Example supplied rates","currency":"AUD","taxBasis":"net","current":{"product":"Microsoft 365 E3","sku":"SPE_E3","quantity":"5","unitPrice":"20","pricePeriod":"month","billingFrequency":"monthly","commitment":"annual"},"proposed":{"product":"Microsoft 365 E3","sku":"SPE_E3","quantity":"4","unitPrice":"20","pricePeriod":"month","billingFrequency":"monthly","commitment":"annual"}}
+  ]
+}

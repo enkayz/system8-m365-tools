@@ -2,6 +2,14 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Licensing / Cost Analysis — on-demand workspace 1.0.0 (2026-12-04)
+
+https://365.system8.com.au/tools/licensing-cost/ — review invoiced net/tax/gross by invoice date, licence, supplier and department/cost centre; track supplied contract renewals, allocate actual signed invoice lines and compare supplied-price scenarios. Four connected views share browser-memory data; explicit JSON export/reimport resumes work. No sign-in, tenant access, payments, licence reassignment, content upload, analytics or persistent browser storage. Clear/reload cannot erase previous downloads.
+
+Custom CSV column mapper/paste/file and manual entry; not a universal Microsoft/reseller adapter or PDF reader. Mixed currencies require deliberate selection, no FX. Unknown amounts remain unknown; only supplied rows, not complete accounts or paid spend. Supported precision: JPY0, KWD3, AUD/USD/EUR/GBP/CAD/NZD2; input money15whole digits, rates6fraction/quantity4,2MB and10000rows. Scenario rounding half away from zero; allocations preserve signed source with explicit residual. Commitment and payment frequency are separate. Maps are feature references, not legal entitlement, price or reassignment advice. Exact supported Microsoft names/SKU/GUIDs are bundled; variants use a labelled m365maps index lookup.
+
+Contracts and usage: `docs/licensing-cost.md` and `docs/licensing-cost-schema.md`. Tests: `node --test --test-reporter=tap tests/licensing-cost-core.test.mjs`; browser suite requires separately installed Playwright/Chromium, `LICENSING_COST_URL` and fresh absolute `LICENSING_COST_EVIDENCE_DIR`. Complete programme: `python3 ops/verify-licensing-batch.py <fresh-label> <origin>` in the programme deployment checkout. Unit/browser tests are portable without private research receipts. Source branch `licensing-cost-batch-20261204` is isolated from verified production parent58587e1; unrelated main additions are preserved, not adopted. No new daily slot or schedule.
+
 ## SharePoint Filter Link Pack — 1.0.0 (2026-12-04)
 
 Create named filtered links for one existing SharePoint list view. Enter a clean commercial SharePoint list-view URL, then named presets with exact internal fields and literal text/single-choice or Yes/No equality. Review, copy and download the complete TXT/typed CSV or JSON resume pack. No sign-in, permission, admin consent or additional license for authoring. Existing recipient SharePoint access is required when using a link; filtering is not access control. Test each link in its target view before distribution. No list/schema/existence/results or tenant verification is performed.
