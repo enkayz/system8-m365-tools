@@ -2,6 +2,14 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## SharePoint Filter Link Pack — 1.0.0 (2026-12-04)
+
+Create named filtered links for one existing SharePoint list view. Enter a clean commercial SharePoint list-view URL, then named presets with exact internal fields and literal text/single-choice or Yes/No equality. Review, copy and download the complete TXT/typed CSV or JSON resume pack. No sign-in, permission, admin consent or additional license for authoring. Existing recipient SharePoint access is required when using a link; filtering is not access control. Test each link in its target view before distribution. No list/schema/existence/results or tenant verification is performed.
+
+Up to20 presets,10 unique fields each,1MiB JSON,2000-character per-result conservative URL cap; overlong results remain blocked with reasons. Page memory only; links/downloads contain internal metadata and values. No content requests, storage, secrets or tenant actions. Exact contract and dated changelog: `docs/sharepoint-filter-link-pack.md`.
+
+Complete suite: `python ops/verify-20261204.py <fresh-label> http://127.0.0.1:3396` after serving public/ on loopback. Every URL variable and fresh evidence directory is supplied. Browser prerequisites may be overridden as documented. Source branch `daily-2026-12-04` is based on verified deployed Copilot batch; unrelated main-only work is preserved, not adopted.
+
 ## Copilot Studio — on-demand collection 1.0.0 (2026-12-03)
 
 Collection: https://365.system8.com.au/tools/copilot-studio/ . Four separately requested tools, not an additional daily slot or schedule:
