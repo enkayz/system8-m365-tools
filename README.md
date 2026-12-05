@@ -2,6 +2,12 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## CSV Choice Remap — 1.0.0 (2026-12-05)
+
+Map exact values in one CSV column and prepare a row-by-row review for a Lists or Excel handoff. Import/paste UTF-8 comma-delimited CSV, select one text/single-choice column, explicitly Keep/Map/Set blank for every distinct value, then review simultaneous changes and acknowledge many-to-one merges. Export lossless schema1 JSON (strictly revalidated on resume) or complete formula-protected row-audit CSV. No sign-in, permissions, admin consent, additional licence, content upload, storage or tenant changes. No native Lists/Excel import guarantee; protected CSV is a review file, not an update file. Exact file CR/CRLF is preserved; pasted/edited text follows browser normalization.
+
+Input1MiB/2000rows/50columns/100selected distinct values; cells and targets2000UTF16 units, outputs/resume12MiB failclosed. Full source cells are included in exports; handle as internal. Clear/reload cannot remove original files or previous downloads. Contract/changelog: `docs/csv-choice-remap.md`. Complete programme: `python3 ops/verify-20261205.py <fresh-label> <origin>` after serving public/ on loopback; fresh per-tool browser evidence supplied. Browser-only test uses `CSV_CHOICE_TOOL_URL` and fresh absolute `CSV_CHOICE_EVIDENCE_DIR`. Source on isolated `daily-2026-12-05` from verified production licensing-cost-batch-20261204; no main-only additions adopted.
+
 ## Licensing / Cost Analysis — on-demand workspace 1.0.0 (2026-12-04)
 
 https://365.system8.com.au/tools/licensing-cost/ — review invoiced net/tax/gross by invoice date, licence, supplier and department/cost centre; track supplied contract renewals, allocate actual signed invoice lines and compare supplied-price scenarios. Four connected views share browser-memory data; explicit JSON export/reimport resumes work. No sign-in, tenant access, payments, licence reassignment, content upload, analytics or persistent browser storage. Clear/reload cannot erase previous downloads.

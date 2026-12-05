@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CSV Choice Remap · System8</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to CSV input</a>
+<header><span class="brand">System8</span><span>Microsoft 365 tools</span><a href="/tools/">All tools</a></header>
+<main id="main" tabindex="-1">
+<h1>CSV Choice Remap</h1>
+<p class="purpose">Map exact values in one CSV column and prepare a row-by-row review for a Lists or Excel handoff.</p>
+<p class="custody">Local processing · No sign-in, permissions, admin consent or additional licence. No data upload or tenant changes.</p>
+<section class="workspace" aria-labelledby="input-heading">
+<h2 id="input-heading">Supply a CSV</h2>
+<label for="source">CSV text</label><textarea id="source" rows="5" autocomplete="off" spellcheck="false" aria-describedby="input-help source-status" placeholder="Paste a comma-delimited CSV with a header row"></textarea>
+<p class="help" id="input-help">UTF-8 comma-delimited CSV with unique, nonblank headers. Up to 1 MiB, 2,000 data rows and 50 columns. Quoted commas and newlines are supported. Values stay as text; nothing is trimmed. Use a file to preserve CR/CRLF inside quoted fields; pasted or edited text follows browser newline handling.</p>
+<div class="import-actions"><div><label for="csv-file">Choose CSV file</label><input type="file" id="csv-file" accept=".csv,text/csv"></div><button id="example" type="button">Load synthetic example</button></div>
+<p id="source-status" class="help" role="status">No CSV supplied.</p>
+<div class="actions"><button id="read" type="button" class="primary" disabled>Read columns</button><button id="clear" type="button">Clear local data</button></div>
+<details class="resume"><summary>Resume a saved handoff</summary><p class="help">Choose an unchanged JSON handoff from this version. Its source and computed results are revalidated. Review again before downloading.</p><label for="resume-file">Handoff JSON</label><input type="file" id="resume-file" accept=".json,application/json"></details>
+<p id="error" class="error" role="alert"></p>
+</section>
+<section id="mapping" class="workspace" hidden aria-labelledby="mapping-heading">
+<h2 id="mapping-heading" tabindex="-1">Decide every exact value</h2>
+<label for="column">Column to remap</label><select id="column"></select>
+<p class="help">Choose one text or single-choice column, up to 100 distinct values. Keep is an explicit decision. Use Set blank for an empty target. Targets can be up to 2,000 characters. Lists choices are not checked.</p>
+<p class="help">Values use quoted notation: <code>""</code> is blank, <code>" "</code> is one space, <code>\t</code> is a tab and <code>\n</code> is a newline. Case and whitespace remain distinct. Record numbers count the header as 1, not physical file lines. Scroll tables horizontally to inspect every column.</p>
+<p id="remaining" role="status"></p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Exact source values and decisions, scroll horizontally"><table><caption>Source values and mapping decisions</caption><thead><tr><th scope="col">Exact source</th><th scope="col">Occurrences / records</th><th scope="col">Decision</th><th scope="col">Target</th></tr></thead><tbody id="mapping-rows"></tbody></table></div>
+<div class="actions"><button id="review" type="button" class="primary" disabled>Review row changes</button></div>
+</section>
+<section id="results" class="workspace" hidden aria-labelledby="results-heading">
+<h2 id="results-heading" tabindex="-1">Review the handoff</h2><p id="summary"></p>
+<p class="help">Mappings apply simultaneously, never as chained replacements. Row order and all other cell strings are unchanged. This is supplied evidence, not approval or proof of a configured Lists choice.</p>
+<div id="merge-section" hidden><h3>Values merging into one target</h3><ul id="merges"></ul><label class="check" for="merge-ack"><input id="merge-ack" type="checkbox"><span>I acknowledge these distinct source values will share the same target.</span></label></div>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Row changes, scroll horizontally"><table><caption>Selected column · every record, including unchanged values</caption><thead><tr><th scope="col">Source record</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead><tbody id="review-rows"></tbody></table></div>
+<div class="pagination"><button id="prev" type="button">Previous rows</button><span id="page-status" role="status"></span><button id="next" type="button">Next rows</button></div>
+<button id="back" type="button">Back to mapping</button>
+</section>
+<section class="handoff" aria-labelledby="export-heading"><h2 id="export-heading">Download the reviewed handoff</h2><p class="help">Both downloads include every record, regardless of the page shown. JSON preserves the full source, decisions and computed rows for resuming. Protected audit CSV includes every original cell and the selected column’s before/after values. Formula-like cells are prefixed with an apostrophe: <strong>it is a review file, not a native Lists or Excel import file.</strong></p><p class="help">Downloads may contain all supplied internal data. Review where you save and share them.</p><div class="actions"><button id="download-json" type="button" disabled>Download handoff JSON</button><button id="download-csv" type="button" disabled>Download protected audit CSV</button></div></section>
+<details class="data-details"><summary>Limits and data handling</summary><p>This tool works in page memory only. It uses no browser storage, analytics, external runtime or content network requests. Static hosting receives ordinary page and asset request metadata. Clear or reload discards page data; it does not delete source files or previous downloads.</p><p>Acquire your CSV through a separately authorized process. No Microsoft API, admin consent or additional licence is needed here. The tool does not read tenant state, configure choices, update Lists, verify native imports, or perform tenant rollback.</p><p>Each cell and target is limited to 2,000 UTF-16 code units. Controls other than tab, newline and carriage return are rejected. Each export and resumed JSON is limited to 12 MiB; larger output is blocked in full. No data is truncated. JSON handoffs must use this version’s exact schema without extra fields.</p></details>
+<noscript><p class="error">Enable JavaScript to remap CSV locally. No data has been processed.</p></noscript>
+<footer>System8 · CSV Choice Remap 1.0.0 · <a href="https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-05/public/tools/csv-choice-remap" target="_blank" rel="noopener noreferrer">Source</a></footer>
+</main></body></html>
