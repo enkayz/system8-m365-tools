@@ -2,6 +2,12 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Mailbox Delegation Review — 1.0.0 (2026-12-06)
+
+Review who can access or send as each mailbox in a supplied delegation list. Paste or open custom UTF-8 CSV with exact `Mailbox,Delegate,Permission` columns (one grant per row; Permission exactly FullAccess, SendAs or SendOnBehalfOf), set the two reach thresholds (default 5), confirm the supplied-data scope, then review per-mailbox and per-delegate reach plus self, FullAccess+SendAs pair, wide-delegate, widely-delegated-mailbox and unsupplied-delegate findings. Download complete JSON or formula-protected CSV. No sign-in, permissions, admin consent or additional license for local review; no tenant access, delegation changes or native report adapter. Full Access alone does not grant sending; findings cover only supplied rows and entered thresholds.
+
+Input 1 MiB / 1–1,000 grants; thresholds whole numbers 1–1,000. Exports contain internal addresses; handle as internal. Clear/reload cannot remove original files or previous downloads. Contract/changelog: `docs/mailbox-delegation-review.md`. Complete programme: `python3 ops/verify-20261206.py <fresh-label> <origin>` after serving public/ on loopback. Browser-only test uses `DELEGATION_TOOL_URL` and fresh absolute `DELEGATION_EVIDENCE_DIR`. Source on isolated `daily-2026-12-06` from verified production `daily-2026-12-05`; no main-only additions adopted.
+
 ## CSV Choice Remap — 1.0.0 (2026-12-05)
 
 Map exact values in one CSV column and prepare a row-by-row review for a Lists or Excel handoff. Import/paste UTF-8 comma-delimited CSV, select one text/single-choice column, explicitly Keep/Map/Set blank for every distinct value, then review simultaneous changes and acknowledge many-to-one merges. Export lossless schema1 JSON (strictly revalidated on resume) or complete formula-protected row-audit CSV. No sign-in, permissions, admin consent, additional licence, content upload, storage or tenant changes. No native Lists/Excel import guarantee; protected CSV is a review file, not an update file. Exact file CR/CRLF is preserved; pasted/edited text follows browser normalization.
