@@ -70,6 +70,7 @@ def catalogue_block():
     for name, mime in FILES.items():
         ext = name.rsplit('.',1)[1]
         lines.append('    location = /catalogue/'+name+' { root '+root+'; types { '+mime+' '+ext+'; } try_files $uri =404; }')
+    lines.append('    location = /catalogue/refresh.json { root '+str(BASE/'catalogue-refresh')+'; types { application/json json; } try_files /refresh.json =404; }')
     lines.append(END.rstrip('\n'))
     return '\n'.join(lines)+'\n'
 
@@ -79,8 +80,10 @@ def merge_config(old):
     if BEGIN in text or END in text:
         assert text.count(BEGIN) == text.count(END) == 1
         start, stop = text.index(BEGIN), text.index(END)+len(END)
-        assert text[start:stop] == block, 'Existing catalogue route block differs'
-        return old
+        existing = text[start:stop]
+        legacy = ''.join(line for line in block.splitlines(keepends=True) if 'location = /catalogue/refresh.json' not in line)
+        assert existing in (block, legacy), 'Existing catalogue route block differs'
+        return (text[:start]+block+text[stop:]).encode('utf-8')
     assert not re.search(r'location\s+[^\n{]*\/catalogue', text), 'Existing unrecognized catalogue route'
     anchor = '    location / { return 404; }\n'
     assert text.count(anchor) == 1, 'Expected one HTTPS deny catchall'
@@ -206,6 +209,7 @@ def verify_http(plan):
         check(path,digest=plan['assets'][name],mime=mime,method='HEAD')
     check('/catalogue/',digest=plan['assets']['index.html'],mime='text/html')
     check('/catalogue/',digest=plan['assets']['index.html'],mime='text/html',direct=True)
+    check('/catalogue/refresh.json',mime='application/json')
     redirect = check('/catalogue',expected=301)
     assert redirect.get('location') in ['/catalogue/',ORIGIN+'/catalogue/']
     check('/',digest=plan['homeHash'])

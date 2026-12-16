@@ -6,6 +6,8 @@ The public catalogue at `https://365.system8.com.au/catalogue/` describes the de
 
 ## Updating the snapshot
 
+Automatic discovery, metadata registration, publication and source coverage are described in [catalogue-automation.md](catalogue-automation.md). The public freshness endpoint reports actual completed checks separately from the versioned content snapshot.
+
 Review current owning source, publication and acceptance evidence before changing an entry. A responding page, source availability, archive integrity and live tenant acceptance are distinct states. Keep package versions separate from S8.M365 and shared distribution bundle versions. Preserve attribution for adapted samples and redistributed queries.
 
 Update JSON, the matching embedded JSON and server-rendered HTML cards, and CSV together; the release test checks their identities and parity. Retain the explicit checked date. Keep unavailable downloads, private access and unverified acceptance visible. Public package entries can link to their readme and the shared public bundle; private files must not be uploaded merely to make a download button available.

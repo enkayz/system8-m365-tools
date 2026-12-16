@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh the Microsoft 365 catalogue after registered metadata changes
+
+[Path]
+PathChanged=/home/hermes/projects/system8-m365-daily-tools/inventory.json
+PathChanged=/home/hermes/projects/system8-m365-daily-tools/catalogue-auto/registry.json
+PathChanged=/home/hermes/projects/system8-m365-daily-tools/catalogue-auto/refresh.request
+Unit=system8-m365-catalogue-refresh.service
+
+[Install]
+WantedBy=default.target

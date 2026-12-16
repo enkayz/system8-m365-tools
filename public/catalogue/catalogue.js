@@ -29,4 +29,32 @@
   document.getElementById("clear").addEventListener("click", clear);
   document.getElementById("empty-clear").addEventListener("click", clear);
   render();
+  // Operational freshness is separate from the versioned content snapshot.
+  // Only this exact same-origin public metadata file is requested.
+  const refreshStatus = document.getElementById("catalogue-refresh-status");
+  const checkedTime = document.getElementById("catalogue-last-checked");
+  if (refreshStatus && checkedTime && typeof fetch === "function") {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    fetch("./refresh.json", {credentials:"omit", cache:"no-store", redirect:"error", signal:controller.signal})
+      .then(response => { if (!response.ok) throw new Error("Unavailable"); return response.json(); })
+      .then(health => {
+        const states = new Set(["healthy","partial","stale","failed"]);
+        if (health.schema !== 1 || !states.has(health.state) || typeof health.detail !== "string" || health.detail.length > 300) throw new Error("Invalid status");
+        const checked = new Date(health.last_checked_at);
+        if (!Number.isFinite(checked.valueOf())) throw new Error("Invalid check time");
+        const stale = Date.now() - checked.valueOf() > 45 * 60 * 1000;
+        refreshStatus.textContent = stale ? "Automatic refresh is overdue. Showing the last published catalogue." : health.detail;
+        checkedTime.dateTime = checked.toISOString();
+        checkedTime.textContent = new Intl.DateTimeFormat("en-AU", {timeZone:"Australia/Perth",dateStyle:"medium",timeStyle:"short"}).format(checked) + " Perth";
+        const changedTime = document.getElementById("catalogue-last-changed");
+        const changed = new Date(health.last_changed_at);
+        if (changedTime && health.last_changed_at && Number.isFinite(changed.valueOf())) {
+          changedTime.dateTime = changed.toISOString();
+          changedTime.textContent = new Intl.DateTimeFormat("en-AU", {timeZone:"Australia/Perth",dateStyle:"medium",timeStyle:"short"}).format(changed) + " Perth";
+        }
+      })
+      .catch(() => { refreshStatus.textContent = "Automatic refresh status unavailable. Showing the last published catalogue."; })
+      .finally(() => clearTimeout(timeout));
+  }
 })();

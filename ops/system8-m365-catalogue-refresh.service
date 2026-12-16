@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh System8 Microsoft 365 public catalogue
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/hermes/projects/system8-m365-daily-tools/catalogue-auto/engine
+ExecStart=/usr/bin/python3 /home/hermes/projects/system8-m365-daily-tools/catalogue-auto/engine/ops/catalogue_refresh.py --state-dir /home/hermes/projects/system8-m365-daily-tools/catalogue-auto/state --inventory /home/hermes/projects/system8-m365-daily-tools/inventory.json --publish
+TimeoutStartSec=5min
+TimeoutStopSec=30s
+KillMode=mixed
+UMask=0077
+StandardOutput=journal
+StandardError=journal

@@ -14,7 +14,7 @@ class PublisherGuards(unittest.TestCase):
         new=publisher.merge_config(old)
         self.assertEqual(new.replace(publisher.catalogue_block().encode(),b'',1),old)
         self.assertEqual(publisher.merge_config(new),new)
-        self.assertEqual(new.count(b'location = /catalogue/'),6)
+        self.assertEqual(new.count(b'location = /catalogue/'),7)
         self.assertNotIn(b'add_header',publisher.catalogue_block().encode())
     def test_unrecognized_existing_route_is_refused(self):
         old=b"server {\n    location /catalogue/ { root /other; }\n    location / { return 404; }\n}\n"

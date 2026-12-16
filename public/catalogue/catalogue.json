@@ -7,17 +7,25 @@
     "operator_package_count": 13,
     "summary": "Tools, sites, packages and development packs, with their purpose, links and current status.",
     "coverage": [
-      "34 browser tools, all 13 M365 operator packages in the current stable manifest, related sites, scripts, installers, modules and prepared delivery packs.",
-      "78 records include collection pages, supporting components and earlier versions; they are not 78 independent products.",
-      "This is a dated development catalogue, not a continuous health monitor or tenant-wide deployed-app inventory."
+      "34 browser tools and 13 M365 operator packages, with related sites, scripts, installers, modules and prepared delivery packs.",
+      "78 records include collections, supporting components and earlier versions; they are not 78 independent products.",
+      "Public metadata describes the known development register. It is not a tenant-wide deployed-app inventory."
     ],
     "verification": [
       "Public page checks establish availability, not functional or live tenant acceptance.",
       "No application suites, Windows installation, live Graph/OAuth assessment, Power Platform import, provisioning or migration were run for the catalogue.",
       "Private sites and packages retain their existing access controls. No private package files are published here."
     ],
-    "version_note": "Individual packages, shared S8.M365 1.1.1, package bundle 1.0.2 and vendor runtime versions are recorded separately.",
-    "exclusions": "Third-party libraries and reference forks are dependencies or sources, not counted as System8-developed tools. Redistributed query/sample logic retains its attribution."
+    "version_note": "Individual package versions, shared module versions and distribution bundle versions are recorded separately.",
+    "exclusions": "Third-party libraries and reference forks are dependencies or sources, not counted as System8-developed tools. Redistributed query/sample logic retains its attribution.",
+    "last_refreshed": "2026-12-16T10:30:54Z",
+    "last_changed": "2026-12-16T10:30:54Z",
+    "refresh_health": {
+      "state": "partial",
+      "detail": "Automatic refresh is being initialized; showing the checked catalogue.",
+      "checked_sources": 3,
+      "failed_sources": 0
+    }
   },
   "records": [
     {
@@ -33,7 +41,7 @@
       "links": [
         {
           "label": "Open private site",
-          "url": "https://eight-essentials.enkayz.chatgpt.site",
+          "url": "https://eight-essentials.enkayz.chatgpt.site/",
           "access": "Private / restricted"
         }
       ],
@@ -42,7 +50,12 @@
       "notes": [
         "Related cyber-resilience service website; not a separate Microsoft 365 assessment engine."
       ],
-      "availability": "Private or restricted access required; this catalogue does not grant access."
+      "availability": "Private or restricted access required; this catalogue does not grant access.",
+      "link_health": {
+        "state": "restricted",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Restricted link access is expected; existing access is required."
+      }
     },
     {
       "id": "copilot-studio",
@@ -62,7 +75,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/copilot-studio-batch-20261203/public/tools/copilot-studio",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/copilot-studio-batch-20261203",
           "access": "Public"
         }
       ],
@@ -71,7 +84,12 @@
       "notes": [
         "Collection landing page; do not count as an additional functional tool."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "essentials8-vcio-site",
@@ -86,7 +104,7 @@
       "links": [
         {
           "label": "Open website",
-          "url": "https://essentials8-mda-vcio.enkayz.chatgpt.site",
+          "url": "https://essentials8-mda-vcio.enkayz.chatgpt.site/",
           "access": "Public"
         }
       ],
@@ -95,7 +113,12 @@
       "notes": [
         "Related consulting website. Website availability does not establish delivery of a tenant assessment."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "modern-work-platform",
@@ -110,7 +133,7 @@
       "links": [
         {
           "label": "Open website",
-          "url": "https://modern-work-platform-enkayz.netlify.app",
+          "url": "https://modern-work-platform-enkayz.netlify.app/",
           "access": "Public"
         }
       ],
@@ -119,7 +142,12 @@
       "notes": [
         "A marketing and enquiry website. Its site-title administration screen is not a Microsoft 365 tenant operations console."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "site-enquiry-walkthrough",
@@ -134,7 +162,7 @@
       "links": [
         {
           "label": "Open private site",
-          "url": "https://wattle-yard-referral-demo.enkayz.chatgpt.site",
+          "url": "https://wattle-yard-referral-demo.enkayz.chatgpt.site/",
           "access": "Private / restricted"
         }
       ],
@@ -143,7 +171,12 @@
       "notes": [
         "Fictional demonstration data. Publication does not establish deployment in a Microsoft 365 tenant."
       ],
-      "availability": "Private or restricted access required; this catalogue does not grant access."
+      "availability": "Private or restricted access required; this catalogue does not grant access.",
+      "link_health": {
+        "state": "restricted",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Restricted link access is expected; existing access is required."
+      }
     },
     {
       "id": "365-tools-index",
@@ -167,7 +200,12 @@
       "notes": [
         "The live index contains developments beyond current main. A checkout of main alone omits later tools. The index and collections are not extra functional tools."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "test-my-365-portal",
@@ -192,7 +230,12 @@
         "Customer-owned single-tenant SPA registration and delegated consent are required. Baseline User.Read; optional inventory asks separately for Domain.Read.All, LicenseAssignment.Read.All and User.Read.All.",
         "The public portal, private 365 Browser and Windows S8 CLI have different identity and runtime models."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "s8-365-browser-source",
@@ -207,7 +250,7 @@
       "links": [
         {
           "label": "Open private site",
-          "url": "https://s8-365-browser.enkayz.chatgpt.site",
+          "url": "https://s8-365-browser.enkayz.chatgpt.site/",
           "access": "Private / restricted"
         }
       ],
@@ -217,7 +260,12 @@
         "Supports sample/imported data and a delegated subscribed-SKU read. Browser-local Python performs the calculation.",
         "Published synthetic checks and live tenant acceptance are separate evidence. No private data or access permissions are provided by this catalogue."
       ],
-      "availability": "Private or restricted access required; this catalogue does not grant access."
+      "availability": "Private or restricted access required; this catalogue does not grant access.",
+      "link_health": {
+        "state": "restricted",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Restricted link access is expected; existing access is required."
+      }
     },
     {
       "id": "app-consent-review",
@@ -237,7 +285,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-08/public/tools/app-consent-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/62ae58443f00984b0c50b9dff33c7a2ac9cc4aaf/public/tools/app-consent-review",
           "access": "Public"
         }
       ],
@@ -246,7 +294,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. No live consent/publisher/usage validation. Admin/user are normalized worksheet categories, not native Graph consentType values."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "copilot-agent-operations",
@@ -266,7 +319,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/copilot-studio-batch-20261203/public/tools/copilot-agent-operations",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/a6fd034f5643db50744ff58df2179aadfc136967/public/tools/copilot-agent-operations",
           "access": "Public"
         }
       ],
@@ -275,7 +328,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Browser only authors commands. Compatible PAC, Bash, approved profile and product access are separate. Tests used mock PAC, not an authenticated tenant. Local file effects need external recovery planning."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "copilot-auth-channel",
@@ -295,7 +353,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/copilot-studio-batch-20261203/public/tools/copilot-auth-channel",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/a6fd034f5643db50744ff58df2179aadfc136967/public/tools/copilot-auth-channel",
           "access": "Public"
         }
       ],
@@ -304,7 +362,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. No registration, consent, tokens, gateway or setting changes. Custom handoffs are not Studio imports. Application requires separately authorized configuration and real allowed/denied checks."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "copilot-deployment-settings",
@@ -324,7 +387,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/copilot-studio-batch-20261203/public/tools/copilot-deployment-settings",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/a6fd034f5643db50744ff58df2179aadfc136967/public/tools/copilot-deployment-settings",
           "access": "Public"
         }
       ],
@@ -333,7 +396,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Blank values are valid unset drafts, not readiness. Native settings do not encode secret types; no PAC or tenant action."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "copilot-environment-review",
@@ -353,7 +421,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/copilot-studio-batch-20261203/public/tools/copilot-environment-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/a6fd034f5643db50744ff58df2179aadfc136967/public/tools/copilot-environment-review",
           "access": "Public"
         }
       ],
@@ -362,7 +430,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Declared targets and difference reasons are operator evidence, not proof of artifact origin, connection ownership, compatibility or deployment readiness."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "csv-choice-remap",
@@ -382,7 +455,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-05/public/tools/csv-choice-remap",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/f485488a5d3ac9b1c631431eaf1ee416c7a4495c/public/tools/csv-choice-remap",
           "access": "Public"
         }
       ],
@@ -391,7 +464,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom handoff for Lists/Excel; protected audit CSV is not a native import/update file and configured Lists choices are not checked."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "dlp-alert-review",
@@ -411,7 +489,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/dlp-alert-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/dlp-alert-review",
           "access": "Public"
         }
       ],
@@ -420,7 +498,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; no live alert retrieval, investigation or content inspection."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "dlp-exception-review",
@@ -440,7 +523,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/dlp-exception-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/dlp-exception-review",
           "access": "Public"
         }
       ],
@@ -449,7 +532,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; recorded approvals do not prove authenticity or authorization."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "dlp-rollout-checklist",
@@ -469,7 +557,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/dlp-rollout-checklist",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/dlp-rollout-checklist",
           "access": "Public"
         }
       ],
@@ -478,7 +566,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; checklist completeness does not establish approval, authenticity, safety or rollback feasibility."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "dlp-scope-matrix",
@@ -498,7 +591,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/dlp-scope-matrix",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/dlp-scope-matrix",
           "access": "Public"
         }
       ],
@@ -507,7 +600,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; no group expansion, effective coverage, policy evaluation or licensing validation."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "dlp-test-review",
@@ -527,7 +625,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/dlp-test-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/dlp-test-review",
           "access": "Public"
         }
       ],
@@ -536,7 +634,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; does not execute tests or authenticate their evidence."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "dlp-threshold-review",
@@ -556,7 +659,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/dlp-threshold-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/dlp-threshold-review",
           "access": "Public"
         }
       ],
@@ -565,7 +668,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; does not inspect content or simulate Purview policies."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "credential-coverage",
@@ -585,7 +693,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/credential-coverage",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/1ac5925613ee87964a19f02006f11d444e1c0796/public/tools/credential-coverage",
           "access": "Public"
         }
       ],
@@ -594,7 +702,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Dates do not prove working credentials, rollout, revocation or interchangeability."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "exchange-alias-claims",
@@ -614,7 +727,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/exchange-alias-claims",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/6b25d7c78272afffd93c76076327d5f06384a533/public/tools/exchange-alias-claims",
           "access": "Public"
         }
       ],
@@ -623,7 +736,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Does not establish live address availability, tenant-wide uniqueness, deliverability or transfer order."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "forwarding-route-review",
@@ -643,7 +761,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/forwarding-route-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/1fcb7c61f38a98d8c885d0312c3412afdbba81d2/public/tools/forwarding-route-review",
           "access": "Public"
         }
       ],
@@ -652,7 +770,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Aliases and forwarding precedence must already be resolved. No inbox/transport-rule or group expansion; cycles do not prove mail loss."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "batch-response-review",
@@ -672,7 +795,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/batch-response-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/3b613446c257caf27ffff1c3d1db145182354d73/public/tools/batch-response-review",
           "access": "Public"
         }
       ],
@@ -681,7 +804,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. No automatic retry/replay; HTTP success is not business completion."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "handoff-workback-calendar",
@@ -701,7 +829,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-03/public/tools/handoff-workback-calendar",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/d8b0d7c6b46a974acf83ce7d4f2a37366fe67d91/public/tools/handoff-workback-calendar",
           "access": "Public"
         }
       ],
@@ -710,7 +838,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Dates only; no capacity, staffing, hours or live Planner/calendar access. Outlook ICS import remains untested and can create duplicates."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "label-publication-review",
@@ -730,7 +863,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/label-publication-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/label-publication-review",
           "access": "Public"
         }
       ],
@@ -739,7 +872,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; no group expansion, propagation, actual visibility or effective publication verdict."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "license-assignment-reconcile",
@@ -759,7 +897,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/license-assignment-reconcile",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/955e98834550ba6d84d61e56843e280fe3385dc0/public/tools/license-assignment-reconcile",
           "access": "Public"
         }
       ],
@@ -768,7 +906,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. No effective entitlement or service-plan assessment; both inventories must be nonempty and share the same tenant/scope."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "licensing-cost",
@@ -797,7 +940,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom CSV mapper/manual entry, not PDF/OCR or universal reseller ingestion. No FX, paid-spend/completeness claim, legal entitlement or licence reassignment. Maps support feature review."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "mail-dns-cutover",
@@ -817,7 +965,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/mail-dns-cutover",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/be54e677896d2e6822c978316442bbce63a77ad5/public/tools/mail-dns-cutover",
           "access": "Public"
         }
       ],
@@ -826,7 +974,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Entered lowering evidence is not independently checked; no DNS lookup or propagation guarantee."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "mailbox-delegation-review",
@@ -846,7 +999,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-06/public/tools/mailbox-delegation-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/fc79384b90dac200fb469ebfe314c977cdf2dea3/public/tools/mailbox-delegation-review",
           "access": "Public"
         }
       ],
@@ -855,7 +1008,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. No live Exchange access, group expansion, folder permissions, deny/inheritance, actual-use or security verdict."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "change-window-review",
@@ -875,7 +1033,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/change-window-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/2891a3c457ff5befcff084446ef03aaef431e1d9/public/tools/change-window-review",
           "access": "Public"
         }
       ],
@@ -884,7 +1042,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. No staffing, downtime, holiday, split-shift or calendar assessment; does not schedule maintenance."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "permission-change-review",
@@ -904,7 +1067,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/permission-change-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9b2fc0ae62279ad5f98b285054bfc18ba17c1578/public/tools/permission-change-review",
           "access": "Public"
         }
       ],
@@ -913,7 +1076,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Configuration is not consent or effective access; removals do not revoke grants."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "purview-classifier-dependencies",
@@ -933,7 +1101,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/purview-classifier-dependencies",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/purview-classifier-dependencies",
           "access": "Public"
         }
       ],
@@ -942,7 +1110,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; no regex/XML/content execution or safe-deletion/full-tenant claim."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "retention-schedule-review",
@@ -962,7 +1135,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/retention-schedule-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/retention-schedule-review",
           "access": "Public"
         }
       ],
@@ -971,7 +1144,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; no legal compliance, holds, effective retention or deletion-date determination."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "room-turnaround-review",
@@ -991,7 +1169,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-01/public/tools/room-turnaround-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9b911bdb6806f09755330cf302c3b843869e386c/public/tools/room-turnaround-review",
           "access": "Public"
         }
       ],
@@ -1000,7 +1178,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom CSV; no recurrence expansion, calendar completeness, room availability, staffing or booking approval."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "sensitivity-label-tree",
@@ -1020,7 +1203,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/sensitivity-label-tree",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/9ca8c4319ac2545add41636b1eacbe71a297cb02/public/tools/sensitivity-label-tree",
           "access": "Public"
         }
       ],
@@ -1029,7 +1212,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Custom worksheet JSON; no native Purview import, effective label enforcement or live hierarchy validation."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "sharepoint-filter-link-pack",
@@ -1049,7 +1237,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-04/public/tools/sharepoint-filter-link-pack",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/58587e1b547c03698f9cbb615a316cf3d8ea396f/public/tools/sharepoint-filter-link-pack",
           "access": "Public"
         }
       ],
@@ -1058,7 +1246,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. No schema/results verification. Links are not access control; recipients still need SharePoint access. Text/single-choice and Yes/No only."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "sharepoint-path-budget",
@@ -1078,7 +1271,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/sharepoint-path-budget",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/49866673fe934bda111c15b3e676f5e3d0fd0759/public/tools/sharepoint-path-budget",
           "access": "Public"
         }
       ],
@@ -1087,7 +1280,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Models the 400-character decoded path budget using UTF-16; non-ASCII destinations require manual validation. Does not rename or upload."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "sharing-link-review",
@@ -1107,7 +1305,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-07/public/tools/sharing-link-review",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/0e2a515c5e4bf5a43159adc169feac49a94368ea/public/tools/sharing-link-review",
           "access": "Public"
         }
       ],
@@ -1116,7 +1314,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Usable sharing URLs are excluded; no links are opened and no live validity, item permissions, recipients or usage is checked."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "site-estate-scanner",
@@ -1145,7 +1348,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Same contract as Python WASM engine; not a live site scanner and performs no remediation."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "site-estate-scanner-wasm",
@@ -1174,7 +1382,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Vendored Pyodide 0.27.7. Same contract as JS engine; not a live site scanner and performs no remediation."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "teams-attendance-segment",
@@ -1194,7 +1407,7 @@
         },
         {
           "label": "View source",
-          "url": "https://github.com/enkayz/system8-m365-tools/tree/c84ef16ba9da3b08cf386e2784d0ecb0a437d405/public/tools/teams-attendance-segment",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/1ac515ffcc0576009d58a75044ca75fa8aa51915/public/tools/teams-attendance-segment",
           "access": "Public"
         }
       ],
@@ -1203,7 +1416,12 @@
       "notes": [
         "Processes supplied metadata in browser memory; no tenant connection or changes. Obtaining and reshaping authorized evidence is separate. JSON/CSV downloads may contain internal metadata. Not standard Teams CSV; no unique-person, engagement, absence or compliance verdict."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-access-explainer",
@@ -1234,7 +1452,12 @@
         "Does not infer SharePoint item permissions, Exchange delegation or Teams private-channel membership.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-change-impact",
@@ -1265,7 +1488,12 @@
         "Priority score supports review; it does not predict an outage.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-copilot-readiness",
@@ -1296,7 +1524,12 @@
         "Planning assessment does not prove all permissions or oversharing; workload-specific reviews remain necessary.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-entitlement-advisor",
@@ -1327,7 +1560,12 @@
         "Service-plan comparison is evidence, not authoritative Microsoft commercial licensing advice.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-leaver-readiness",
@@ -1358,7 +1596,12 @@
         "Does not block sign-in, revoke sessions, remove licences or transfer ownership.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-license-optimizer",
@@ -1389,7 +1632,12 @@
         "Requires operator-provided price CSV for monetary savings; prices are not invented.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-migration-estimator",
@@ -1419,7 +1667,12 @@
         "Offline planner; does not connect to or modify a tenant.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-recovery-readiness",
@@ -1450,7 +1703,12 @@
         "Emergency-account names are discovery signals; authentication and recovery drills require separate validation.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-security-baseline",
@@ -1480,7 +1738,12 @@
         "Read-only Graph assessment; does not remediate tenant settings. Access, API coverage and partial collection failures constrain findings.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-sharepoint-modernizer",
@@ -1511,7 +1774,12 @@
         "Graph does not expose every classic SharePoint artifact; findings are constrained by collected evidence.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-tenant-diff",
@@ -1541,7 +1809,12 @@
         "Read-only Graph assessment; does not remediate tenant settings. Access, API coverage and partial collection failures constrain findings.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365-governance",
@@ -1571,7 +1844,12 @@
         "Read-only Graph assessment; does not remediate tenant settings. Access, API coverage and partial collection failures constrain findings.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "m365",
@@ -1601,7 +1879,12 @@
         "Read-only Graph assessment; does not remediate tenant settings. Access, API coverage and partial collection failures constrain findings.",
         "Package versions, shared S8.M365 version and distribution bundle version are separate."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "create-connection-python",
@@ -1626,7 +1909,12 @@
         "Customer-operated write tool. An existing authorized Azure CLI sign-in and explicit tenant confirmation are required before it creates new SPA/service-principal objects.",
         "Each confirmed run creates new objects. Inspect an uncertain result before rerunning. Live provisioning acceptance is unverified."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "Export-S8LicenseAssignments.ps1",
@@ -1650,7 +1938,12 @@
       "notes": [
         "PowerShell 7.2+ via isolated S8 runner. Read-only Graph; delegated sign-in, consent and tenant policy still apply. Native Windows and live tenant acceptance remain pending. System8 original; User.Read.All; at most 5,000 pairs and 1 MiB. Zero-row output is explicit but current reconcile page cannot compare it."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "Export-S8PermissionManifest.ps1",
@@ -1674,7 +1967,12 @@
       "notes": [
         "PowerShell 7.2+ via isolated S8 runner. Read-only Graph; delegated sign-in, consent and tenant policy still apply. Native Windows and live tenant acceptance remain pending. System8 original; Application.Read.All. AppId selects the assessed app, not authentication client. Configuration does not prove consent/effective access."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "Get-S8LicenseCapacity.ps1",
@@ -1699,7 +1997,12 @@
         "PowerShell 7.2+ via isolated S8 runner. Read-only Graph; delegated sign-in, consent and tenant policy still apply. Native Windows and live tenant acceptance remain pending. Adapted from Eilaf Barmare / Microsoft 365 PnP Community sample, MIT; preserve LICENSE-PNP.txt. Uses LicenseAssignment.Read.All. Capacity does not establish billing or Copilot readiness."
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
-      "attribution": "Adapted from Eilaf Barmare / Microsoft 365 PnP Community, MIT. Preserve LICENSE-PNP.txt."
+      "attribution": "Adapted from Eilaf Barmare / Microsoft 365 PnP Community, MIT. Preserve LICENSE-PNP.txt.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "s8-m365-module",
@@ -1723,7 +2026,12 @@
       "notes": [
         "The shared module version differs from individual operator-package versions and the distribution-bundle version. Native Windows and live tenant execution were not tested for this catalogue."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "s8-365-python",
@@ -1748,7 +2056,12 @@
         "No independent package-index release or package semantic version is established. Report schema version 1.0.0 is separate.",
         "Counts product assignments/units, not unique people or monetary costs. Authentication belongs to the caller’s Graph bridge."
       ],
-      "availability": "Private or restricted access required; this catalogue does not grant access."
+      "availability": "Private or restricted access required; this catalogue does not grant access.",
+      "link_health": {
+        "state": "restricted",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Restricted link access is expected; existing access is required."
+      }
     },
     {
       "id": "site-estate-scanner-python-core",
@@ -1772,7 +2085,12 @@
       "notes": [
         "Core source module; not a separately published CLI or PyPI package. Analyses supplied inventory rather than connecting to a tenant."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "create-connection-bash-bootstrap",
@@ -1796,7 +2114,12 @@
       "notes": [
         "Supporting artifact of the visitor-owned portal. Running it invokes the separately confirmed provisioning helper."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "Install-S8.ps1",
@@ -1820,7 +2143,12 @@
       "notes": [
         "Installs/configures local runtime; live Graph sign-in is separate. native Windows and live tenant acceptance pending."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "s8-isolated-runtime",
@@ -1845,7 +2173,12 @@
         "PowerShell and Microsoft Graph SDK components are third-party dependencies. The S8 wrapper/runtime integration is the System8 development.",
         "Runtime, package, shared-module and archive bundle versions are distinct."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "s8-standalone-setup",
@@ -1869,7 +2202,12 @@
       "notes": [
         "Requires x64 Windows and Windows PowerShell 5.1+ for setup. Local installation and delegated tenant sign-in are separate steps."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "s8-bootstrap-machine",
@@ -1893,7 +2231,12 @@
       "notes": [
         "Requires elevation. Local installation changes the machine; it is separate from read-only tenant assessment commands."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "s8-package-manager",
@@ -1917,7 +2260,12 @@
       "notes": [
         "Install, update, remove and rollback change local package state. These commands are separate from read-only Microsoft 365 assessment."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "daily-attention-dashboard",
@@ -1979,7 +2327,12 @@
         "Adjacent endpoint-management support; not one of the 13 Microsoft 365 operator packages. No bundled Office/Microsoft 365 template collection is established.",
         "Deploy and rollback change the selected template store and require appropriate Windows/admin access."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "s8-dashboard",
@@ -2003,7 +2356,12 @@
       "notes": [
         "Do not install or redistribute the withdrawn v1.0.0 binary. Replacement Windows build and release verification remain pending."
       ],
-      "availability": "Links point to the published tool, documentation, source or package indicated."
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "system8-ict-workbench",
@@ -2107,7 +2465,12 @@
         "Requires authorized access to an existing Entra AuditLogs workspace and the required logs."
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
-      "attribution": "reprise99 / Sentinel-Queries, MIT, copyright 2024 reprise99."
+      "attribution": "reprise99 / Sentinel-Queries, MIT, copyright 2024 reprise99.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-16T10:30:54Z",
+        "summary": "Catalogue links available."
+      }
     },
     {
       "id": "system8-m365-governance-preview1",

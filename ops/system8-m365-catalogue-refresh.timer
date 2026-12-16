@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the Microsoft 365 catalogue every fifteen minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=15min
+AccuracySec=1min
+Unit=system8-m365-catalogue-refresh.service
+
+[Install]
+WantedBy=timers.target
