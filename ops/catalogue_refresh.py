@@ -46,6 +46,7 @@ def atomic_json(path, value, mode=0o600):
     temp=path.with_name(path.name+'.next-'+str(os.getpid()))
     fd=os.open(temp,os.O_CREAT|os.O_EXCL|os.O_WRONLY,mode)
     try:
+        os.fchmod(fd,mode)
         with os.fdopen(fd,'w') as stream:
             json.dump(value,stream,indent=2,ensure_ascii=False);stream.write('\n');stream.flush();os.fsync(stream.fileno())
         os.replace(temp,path)

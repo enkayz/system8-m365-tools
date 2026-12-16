@@ -59,6 +59,15 @@ class RefreshTests(unittest.TestCase):
         r=self.run_refresh(self.collect());self.assertFalse(r['changed']);self.assertFalse(r['published'])
         self.assertFalse(self.source.calls);self.assertFalse(self.origin.calls)
         health=json.loads((self.root/'health/refresh.json').read_text());self.assertEqual(health['state'],'healthy');self.assertEqual(health['last_checked_at'],'2026-12-16T11:00:00Z')
+    def test_public_health_remains_readable_under_service_umask(self):
+        previous=os.umask(0o077)
+        try:
+            self.run_refresh(self.collect())
+            self.assertEqual((self.root/'health/refresh.json').stat().st_mode & 0o777,0o644)
+            self.assertEqual((self.state/'state.json').stat().st_mode & 0o777,0o600)
+            self.run_refresh(self.collect(),now='2026-12-16T11:15:00Z')
+            self.assertEqual((self.root/'health/refresh.json').stat().st_mode & 0o777,0o644)
+        finally:os.umask(previous)
     def test_link_check_time_alone_is_not_a_content_change(self):
         before=copy.deepcopy(self.data);after=copy.deepcopy(before)
         for d,t in [(before,'2026-12-16T10:00:00Z'),(after,'2026-12-16T11:00:00Z')]:d['records'][0]['link_health']={'state':'reachable','checked_at':t,'summary':'Link available.'}
