@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Excel Date Handoff · System8</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to tool</a>
+  <header><div class="bar"><strong>System8</strong><span>Microsoft 365 tools</span><a href="/tools/">All tools</a></div></header>
+  <main id="main" tabindex="-1">
+    <h1>Excel Date Handoff</h1>
+    <p class="purpose">Move Excel date serials between workbooks without changing the calendar dates.</p>
+    <p class="hint custody">In this tab only · No sign-in or upload</p>
+    <noscript><p>This tool needs JavaScript for local date conversion. Enable it and reload before entering data.</p></noscript>
+    <section class="sheet" id="inputs" aria-label="Prepare the handoff">
+      <div class="columns">
+        <div class="pane">
+          <h2>Source column</h2>
+          <p>Paste raw numbers from one original workbook, one per line. Don’t convert dates Excel has already transferred.</p>
+          <label for="column">Raw serials</label>
+          <textarea id="column" rows="6" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="column-help column-error" placeholder="Paste numbers here, without a header"></textarea>
+          <div class="error" id="column-error" aria-live="polite"></div>
+          <p class="hint" id="column-help">Whole dates only. Leave empty rows in place.</p>
+          <details><summary>Getting the raw numbers</summary>
+            <p>Note one displayed date in the original workbook first. Format a spare copy of its column as General to see the numbers, then copy the values without the header.</p>
+            <p>Use 1–7 digits per cell, without spaces, tabs or decimals. Up to 10,000 rows and 100,000 characters. A final line break ends the last row; each additional one keeps a blank row.</p>
+          </details>
+        </div>
+        <div class="pane settings">
+          <h2>Match one original date</h2>
+          <p id="anchor-help">Count from row 1 of your paste, including blanks. Use the date shown on that row in the original workbook.</p>
+          <div class="pair">
+            <div><label for="row">Pasted row</label><input id="row" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 2" aria-describedby="anchor-help row-error"></div>
+            <div><label for="date">Original date</label><input id="date" type="date" min="1900-01-01" max="9999-12-31" autocomplete="off" aria-describedby="anchor-help date-error"></div>
+          </div>
+          <div class="error" id="row-error" aria-live="polite"></div><div class="error" id="date-error" aria-live="polite"></div>
+          <p class="hint">One date identifies a source system, but can’t detect a mix of systems in the column.</p>
+          <fieldset><legend>Destination workbook</legend>
+            <p class="hint" id="target-help">Match the destination’s “Use 1904 date system” setting.</p>
+            <div class="choices">
+              <label><input id="target" type="radio" name="target" value="1900" aria-describedby="target-help target-error"><span>1900 system</span></label>
+              <label><input type="radio" name="target" value="1904" aria-describedby="target-help target-error"><span>1904 system</span></label>
+            </div>
+          </fieldset>
+          <div class="error" id="target-error" aria-live="polite"></div>
+          <details><summary>Where to check in Excel</summary>
+            <p><strong>Windows:</strong> File → Options → Advanced → When calculating this workbook. Select the destination workbook.</p>
+            <p><strong>Mac:</strong> Open the destination workbook, then Excel → Preferences (or Settings) → Calculation.</p>
+            <p>Look for <strong>Use 1904 date system</strong>. Checked means 1904; unchecked means 1900. Read the setting without changing it. If you can’t check it, ask the workbook owner.</p>
+          </details>
+        </div>
+      </div>
+      <div class="actionbar"><button type="button" class="primary" id="review" disabled>Review dates</button><button type="button" id="clear">Clear inputs</button></div>
+    </section>
+    <p id="status" class="hint" role="status"></p>
+    <section class="sheet result" id="results" aria-labelledby="review-heading" hidden>
+      <h2 id="review-heading" tabindex="-1">Date review</h2>
+      <p id="summary"></p>
+      <table><caption class="sr">Original serial, calendar date and destination serial by pasted row</caption>
+        <thead><tr><th scope="col">Row</th><th scope="col">Source</th><th scope="col">Date</th><th scope="col">Target</th></tr></thead>
+        <tbody id="date-rows"></tbody>
+      </table>
+      <div class="paging" id="paging" hidden><button id="prev" type="button">Previous</button><span id="range" role="status"></span><button id="next" type="button">Next</button></div>
+      <h3>Paste into Excel</h3>
+      <p>Paste the numbers into a blank destination column formatted as dates. Check the dates and blank rows before replacing anything.</p>
+      <label for="output">Destination serials</label>
+      <textarea id="output" rows="4" readonly spellcheck="false" autocomplete="off" aria-describedby="output-help"></textarea>
+      <p id="output-help" class="hint">Full column, without a header. Select and copy the text, or download it as a TXT file.</p>
+      <div class="actions"><button type="button" id="select">Select column</button><button type="button" class="primary" id="download">Download TXT</button></div>
+      <p id="export-status" class="hint" role="status"></p>
+    </section>
+    <footer><details><summary>Data and permissions</summary><p>No workbook access, tenant connection, permissions, admin consent, extra licence or API. The page reads only what you enter and sends none of it over the network. Nothing is saved by the tool.</p><p>Clear inputs or reload to clear this page. Copies, downloads and changes you make in Excel are yours to manage; this tool can’t undo them.</p></details>
+      <span>System8 · 1.0.0 · <a href="https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-18/public/tools/excel-date-handoff" rel="noreferrer">Source</a></span></footer>
+  </main>
+</body>
+</html>

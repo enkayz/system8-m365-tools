@@ -2,6 +2,10 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Excel Date Handoff — 1.0.0 (2026-12-18)
+
+[Prepare an Excel date column](https://365.system8.com.au/tools/excel-date-handoff/) from raw whole-date serials, a known original date, and the destination workbook’s date system. No workbook access or sign-in. [Inputs, checks and TXT output](docs/excel-date-handoff.md). The [Entra bulk activity query](https://365.system8.com.au/tools/entra-bulk-activity-query/) is a separate MIT-licensed source download, not a connected tool.
+
 ## Mailbox Delegation Review — 1.0.0 (2026-12-06)
 
 Review who can access or send as each mailbox in a supplied delegation list. Paste or open custom UTF-8 CSV with exact `Mailbox,Delegate,Permission` columns (one grant per row; Permission exactly FullAccess, SendAs or SendOnBehalfOf), set the two reach thresholds (default 5), confirm the supplied-data scope, then review per-mailbox and per-delegate reach plus self, FullAccess+SendAs pair, wide-delegate, widely-delegated-mailbox and unsupplied-delegate findings. Download complete JSON or formula-protected CSV. No sign-in, permissions, admin consent or additional license for local review; no tenant access, delegation changes or native report adapter. Full Access alone does not grant sending; findings cover only supplied rows and entered thresholds.
