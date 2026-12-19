@@ -2,6 +2,10 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## PowerPoint Rehearsal Cut — 1.0.0 (2026-12-19)
+
+[Build a presenter cue sheet](https://365.system8.com.au/tools/powerpoint-rehearsal-cut/) from actual slide times, a presentation slot, any fixed slides and a Q&A reserve. No deck upload or sign-in. [Timing rules and text download](docs/powerpoint-rehearsal-cut.md). The [Teams creation and deletion query](https://365.system8.com.au/tools/teams-creation-deletion-query/) is a separate attributed MIT source download, not a live workspace query.
+
 ## Excel Date Handoff — 1.0.0 (2026-12-18)
 
 [Prepare an Excel date column](https://365.system8.com.au/tools/excel-date-handoff/) from raw whole-date serials, a known original date, and the destination workbook’s date system. No workbook access or sign-in. [Inputs, checks and TXT output](docs/excel-date-handoff.md). The [Entra bulk activity query](https://365.system8.com.au/tools/entra-bulk-activity-query/) is a separate MIT-licensed source download, not a connected tool.
