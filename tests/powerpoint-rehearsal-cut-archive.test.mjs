@@ -14,13 +14,14 @@ test('19 December has both entries with date navigation, source and unchanged ca
   }
   assert.equal((conf.match(/location = \/catalogue(?:[\s/{])/g) || []).length, 8);
 });
-test('the named Changelog opens with the new tool and the separate source download', async () => {
+test('the named Changelog retains the 19 December tool and its separate source download', async () => {
   const archive = await read('public/tools/index.html', 'utf8');
   const log = archive.match(/<summary>Changelog<\/summary>([\s\S]*?)<\/details>/)?.[1];
   assert.ok(log, 'Changelog disclosure missing');
-  const first = log.match(/<p>([\s\S]*?)<\/p>/)?.[1];
-  assert.ok(first?.includes('<time datetime="2026-12-19">'), 'Changelog must start on 19 December');
-  for (const token of ['PowerPoint Rehearsal Cut 1.0.0','Teams creation and deletion query','source download']) assert.ok(first.includes(token),token);
+  const rows = [...log.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(x => x[1]);
+  const dated = rows.filter(x => x.includes('<time datetime="2026-12-19">'));
+  assert.equal(dated.length, 1, '19 December must remain in Changelog exactly once');
+  for (const token of ['PowerPoint Rehearsal Cut 1.0.0','Teams creation and deletion query','source download']) assert.ok(dated[0].includes(token),token);
 });
 test('attributed query and licence are pinned verbatim and source-only', async () => {
   const base = 'public/tools/'+imported+'/';

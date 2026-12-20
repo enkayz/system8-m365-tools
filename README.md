@@ -2,6 +2,10 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Forms Branch Checklist — 1.0.0 (2026-12-20)
+
+[Build a Preview checklist](https://365.system8.com.au/tools/forms-branch-checklist/) from ordered, required single-choice questions and their answer destinations. Review unreachable questions and download the walks to follow in Microsoft Forms Preview. The tool does not inspect or change your form. [Setup, bounds and text output](docs/forms-branch-checklist.md). [Teams app installation counts](https://365.system8.com.au/tools/teams-app-install-counts/) is a separate MIT source download.
+
 ## PowerPoint Rehearsal Cut — 1.0.0 (2026-12-19)
 
 [Build a presenter cue sheet](https://365.system8.com.au/tools/powerpoint-rehearsal-cut/) from actual slide times, a presentation slot, any fixed slides and a Q&A reserve. No deck upload or sign-in. [Timing rules and text download](docs/powerpoint-rehearsal-cut.md). The [Teams creation and deletion query](https://365.system8.com.au/tools/teams-creation-deletion-query/) is a separate attributed MIT source download, not a live workspace query.

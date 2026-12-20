@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Forms Branch Checklist · System8</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to checklist builder</a>
+  <header><div class="bar"><strong>System8</strong><span>Microsoft 365 tools</span><a href="/tools/">All tools</a></div></header>
+  <main id="main" tabindex="-1">
+    <h1>Forms Branch Checklist</h1>
+    <p class="purpose">Turn your form’s answer routes into a checklist to follow in Microsoft Forms Preview.</p>
+    <p class="privacy">No sign-in or upload. Your entries stay in this tab unless you download them.</p>
+    <noscript>This page needs JavaScript to build a checklist in your browser.</noscript>
+    <section class="sheet" aria-labelledby="titles-heading">
+      <h2 id="titles-heading">1. List the questions</h2>
+      <div id="entry" class="entry-grid">
+        <div>
+          <label for="titles">Question titles</label>
+          <p class="hint" id="title-hint">Enter one title per line, in form order. Up to 24 questions, 100 characters per title (some symbols count as two).</p>
+          <textarea id="titles" rows="5" spellcheck="false" autocomplete="off" aria-describedby="title-hint titles-error"></textarea>
+          <p class="error" id="titles-error" aria-live="polite"></p>
+          <div class="actions"><button id="setup" class="primary" type="button">Set up answers</button></div>
+          <div id="edit-actions" hidden>
+            <p class="hint">Renaming? Keep the same order. Answers and destinations stay with their question numbers. If you moved, added or deleted questions, replace the list and re-enter the routes.</p>
+            <div class="actions"><button id="rename" type="button" class="primary">Apply titles to existing numbers</button><button id="replace" type="button">Replace list and reset answers</button><button id="cancel" type="button">Cancel list edits</button></div>
+          </div>
+        </div>
+        <aside><h3>Which forms fit?</h3><p>Use a fixed order of required, single-choice questions. An answer can go to the next question, a later question, or the end.</p><p>Leave out forms that use sections, shuffling, optional questions or multiple selections; their routes may differ.</p></aside>
+      </div>
+      <div id="list-summary" hidden><span id="question-count"></span><button type="button" id="edit">Edit question list</button></div>
+    </section>
+    <section id="route-panel" class="sheet" aria-labelledby="routes-heading" hidden>
+      <h2 id="routes-heading">2. Set the answer routes</h2>
+      <p class="hint">Copy every answer, even when several go to the same place. Check each Next default against the form. Up to 8 answers per question, 100 characters each (some symbols count as two).</p>
+      <label for="question">Question to edit</label><select id="question"></select>
+      <div id="groups"></div>
+      <div class="actions"><button id="add" type="button">Add answer</button><button id="remove" type="button">Remove last answer</button><span id="row-count" class="hint"></span></div>
+      <div class="command"><p id="progress" class="hint"></p><div class="actions"><button id="next-question" type="button">Next question</button><button id="build" type="button" class="primary">Build preview checklist</button></div></div>
+    </section>
+    <section id="results" class="sheet" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">3. Follow the walks in Preview</h2>
+      <p id="summary"></p><p id="instruction"></p>
+      <div class="walk-tools"><div><label for="walk">Walk to follow</label><select id="walk"></select></div>
+        <button id="download" type="button" disabled>Download all walks (.txt)</button></div>
+      <p id="export-status" role="status"></p>
+      <ol id="steps"></ol>
+      <div class="missing"><h3>Unreachable questions and answers</h3><div id="missing"></div></div>
+      <p class="hint" id="scope"></p>
+    </section>
+    <p id="status" role="status"></p>
+    <div class="utility"><button id="clear" type="button" hidden>Clear entries</button></div>
+    <footer>
+      <details><summary>Permissions and data handling</summary><p>No Microsoft permissions, admin consent or additional licence is needed for this checklist. It does not read, change or submit a form. Use your usual access to open Forms Preview yourself.</p><p>This page loads its own static files. No uploads, analytics or app storage. Clear the entries or reload to discard this tab’s work. The text download includes your supplied wording and remains on your device until you delete it.</p></details>
+      <a href="https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-20/public/tools/forms-branch-checklist" rel="noreferrer">Source · 1.0.0</a>
+    </footer>
+  </main>
+</body>
+</html>
