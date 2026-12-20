@@ -1,14 +1,14 @@
 {
   "metadata": {
     "title": "System8 Microsoft 365 catalogue",
-    "as_of": "2026-12-19",
-    "record_count": 84,
-    "browser_tool_count": 36,
+    "as_of": "2026-12-20",
+    "record_count": 86,
+    "browser_tool_count": 37,
     "operator_package_count": 13,
     "summary": "Tools, sites, packages and development packs, with their purpose, links and current status.",
     "coverage": [
-      "36 browser tools and 13 M365 operator packages, with related sites, scripts, installers, modules and prepared delivery packs.",
-      "84 records include collections, supporting components and earlier versions; they are not 84 independent products.",
+      "37 browser tools and 13 M365 operator packages, with related sites, scripts, installers, modules and prepared delivery packs.",
+      "86 records include collections, supporting components and earlier versions; they are not 86 independent products.",
       "Public metadata describes the known development register. It is not a tenant-wide deployed-app inventory."
     ],
     "verification": [
@@ -18,11 +18,11 @@
     ],
     "version_note": "Individual package versions, shared module versions and distribution bundle versions are recorded separately.",
     "exclusions": "Third-party libraries and reference forks are dependencies or sources, not counted as System8-developed tools. Redistributed query/sample logic retains its attribution.",
-    "last_refreshed": "2026-12-19T00:34:08Z",
-    "last_changed": "2026-12-19T00:34:08Z",
+    "last_refreshed": "2026-12-20T00:27:38Z",
+    "last_changed": "2026-12-20T00:27:38Z",
     "refresh_health": {
-      "state": "healthy",
-      "detail": "Automatic discovery and link checks completed.",
+      "state": "partial",
+      "detail": "Some sources could not be verified; existing entries are retained.",
       "checked_sources": 3,
       "failed_sources": 0
     }
@@ -53,7 +53,7 @@
       "availability": "Private or restricted access required; this catalogue does not grant access.",
       "link_health": {
         "state": "restricted",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Restricted link access is expected; existing access is required."
       }
     },
@@ -87,7 +87,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -116,7 +116,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -145,7 +145,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -174,7 +174,7 @@
       "availability": "Private or restricted access required; this catalogue does not grant access.",
       "link_health": {
         "state": "restricted",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Restricted link access is expected; existing access is required."
       }
     },
@@ -203,7 +203,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -233,7 +233,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -263,7 +263,7 @@
       "availability": "Private or restricted access required; this catalogue does not grant access.",
       "link_health": {
         "state": "restricted",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Restricted link access is expected; existing access is required."
       }
     },
@@ -297,7 +297,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -331,7 +331,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -365,7 +365,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -399,7 +399,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -433,7 +433,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -467,7 +467,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -501,7 +501,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -535,7 +535,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -569,7 +569,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -603,7 +603,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -637,7 +637,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -671,7 +671,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -705,7 +705,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -739,7 +739,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -773,7 +773,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -807,7 +807,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -841,7 +841,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -875,7 +875,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -909,7 +909,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -943,7 +943,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -977,7 +977,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1011,7 +1011,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1045,7 +1045,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1079,7 +1079,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1113,7 +1113,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1147,7 +1147,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1181,7 +1181,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1215,7 +1215,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1249,7 +1249,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1283,7 +1283,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1317,7 +1317,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1351,7 +1351,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1385,7 +1385,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1419,7 +1419,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1455,7 +1455,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1491,7 +1491,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1527,7 +1527,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1563,7 +1563,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1599,7 +1599,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1635,7 +1635,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1670,7 +1670,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1706,7 +1706,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1741,7 +1741,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1777,7 +1777,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1812,7 +1812,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1847,7 +1847,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1882,7 +1882,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1912,7 +1912,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1941,7 +1941,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1970,7 +1970,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2000,7 +2000,7 @@
       "attribution": "Adapted from Eilaf Barmare / Microsoft 365 PnP Community, MIT. Preserve LICENSE-PNP.txt.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2029,7 +2029,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2059,7 +2059,7 @@
       "availability": "Private or restricted access required; this catalogue does not grant access.",
       "link_health": {
         "state": "restricted",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Restricted link access is expected; existing access is required."
       }
     },
@@ -2088,7 +2088,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2117,7 +2117,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2146,7 +2146,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2176,7 +2176,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2205,7 +2205,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2234,7 +2234,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2263,7 +2263,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2330,7 +2330,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2359,7 +2359,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2468,7 +2468,7 @@
       "attribution": "reprise99 / Sentinel-Queries, MIT, copyright 2024 reprise99.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2521,7 +2521,7 @@
       "version": "Source d74e07b",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2550,7 +2550,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2584,7 +2584,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2638,7 +2638,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2667,7 +2667,70 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-19T00:34:08Z",
+        "checked_at": "2026-12-20T00:27:38Z",
+        "summary": "Catalogue links available."
+      }
+    },
+    {
+      "id": "forms-branch-checklist",
+      "name": "Forms Branch Checklist",
+      "category": "Browser tool",
+      "group": "Browser tools",
+      "purpose": "Turn your form’s answer routes into a checklist to follow in Microsoft Forms Preview.",
+      "version": "1.0.0",
+      "checked_at": "2026-12-20",
+      "command": null,
+      "access": "Public",
+      "links": [
+        {
+          "label": "Open tool",
+          "url": "https://365.system8.com.au/tools/forms-branch-checklist/#main",
+          "access": "Public"
+        },
+        {
+          "label": "View source",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/75742a59b46267931dacbf3363457111855ada13/public/tools/forms-branch-checklist",
+          "access": "Public"
+        }
+      ],
+      "status": "Published",
+      "status_detail": "Public tool page available. Page presence does not establish functional or live tenant acceptance.",
+      "notes": [
+        "Discovered from declared public source metadata; no tenant assessment was performed by catalogue refresh."
+      ],
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-20T00:27:38Z",
+        "summary": "Catalogue links available."
+      }
+    },
+    {
+      "id": "teams-app-install-counts",
+      "name": "Teams app installation counts",
+      "category": "Attributed source download",
+      "group": "Earlier versions and attributed downloads",
+      "purpose": "Count Teams app installation events by app and installation scope over the last 30 days.",
+      "version": "Upstream 96b1908",
+      "checked_at": "2026-12-20",
+      "command": null,
+      "access": "Public",
+      "links": [
+        {
+          "label": "View source",
+          "url": "https://github.com/enkayz/system8-m365-tools/tree/75742a59b46267931dacbf3363457111855ada13/public/tools/teams-app-install-counts",
+          "access": "Public"
+        }
+      ],
+      "status": "Source available",
+      "status_detail": "The development programme records this item as source available. Page availability is not functional or live tenant acceptance.",
+      "notes": [
+        "Redistributed source. Read the linked public page for original authorship, licence and prerequisites; no query execution was performed."
+      ],
+      "availability": "Links point to the published tool, documentation, source or package indicated.",
+      "link_health": {
+        "state": "reachable",
+        "checked_at": "2026-12-20T00:27:38Z",
         "summary": "Catalogue links available."
       }
     }
