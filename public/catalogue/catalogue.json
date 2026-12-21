@@ -18,8 +18,8 @@
     ],
     "version_note": "Individual package versions, shared module versions and distribution bundle versions are recorded separately.",
     "exclusions": "Third-party libraries and reference forks are dependencies or sources, not counted as System8-developed tools. Redistributed query/sample logic retains its attribution.",
-    "last_refreshed": "2026-12-21T00:24:09Z",
-    "last_changed": "2026-12-21T00:24:09Z",
+    "last_refreshed": "2026-12-21T10:00:22Z",
+    "last_changed": "2026-12-21T10:00:22Z",
     "refresh_health": {
       "state": "partial",
       "detail": "Some sources could not be verified; existing entries are retained.",
@@ -53,7 +53,7 @@
       "availability": "Private or restricted access required; this catalogue does not grant access.",
       "link_health": {
         "state": "restricted",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Restricted link access is expected; existing access is required."
       }
     },
@@ -87,7 +87,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -116,7 +116,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -145,7 +145,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -174,7 +174,7 @@
       "availability": "Private or restricted access required; this catalogue does not grant access.",
       "link_health": {
         "state": "restricted",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Restricted link access is expected; existing access is required."
       }
     },
@@ -203,7 +203,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -233,7 +233,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -263,7 +263,7 @@
       "availability": "Private or restricted access required; this catalogue does not grant access.",
       "link_health": {
         "state": "restricted",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Restricted link access is expected; existing access is required."
       }
     },
@@ -297,7 +297,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -331,7 +331,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -365,7 +365,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -399,7 +399,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -433,7 +433,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -467,7 +467,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -501,7 +501,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -535,7 +535,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -569,7 +569,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -603,7 +603,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -637,7 +637,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -671,7 +671,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -705,7 +705,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -739,7 +739,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -773,7 +773,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -807,7 +807,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -841,7 +841,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -875,7 +875,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -909,7 +909,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -943,7 +943,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -977,7 +977,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1011,7 +1011,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1045,7 +1045,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1079,7 +1079,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1113,7 +1113,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1147,7 +1147,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1181,7 +1181,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1215,7 +1215,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1249,7 +1249,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1283,7 +1283,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1317,7 +1317,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1351,7 +1351,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1385,7 +1385,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1419,7 +1419,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -1430,7 +1430,7 @@
       "group": "M365 operator packages",
       "purpose": "Explains a user's transitive directory memberships, application roles, owned objects and licence entitlements.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8access",
       "access": "Public",
       "links": [
@@ -1454,9 +1454,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1466,7 +1466,7 @@
       "group": "M365 operator packages",
       "purpose": "Combines Microsoft 365 service health and Message Center notices with tenant scale evidence to prioritize an operator review register.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8changes",
       "access": "Public",
       "links": [
@@ -1490,9 +1490,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1502,7 +1502,7 @@
       "group": "M365 operator packages",
       "purpose": "Builds a Copilot pilot gate from licence assignments, site lifecycle, public collaboration and guest signals, and identifies missing permission evidence.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8copilot",
       "access": "Public",
       "links": [
@@ -1526,9 +1526,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1538,7 +1538,7 @@
       "group": "M365 operator packages",
       "purpose": "Compares explicit operator-defined personas and capability requirements with the tenant's live service-plan assignments.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8entitlement",
       "access": "Public",
       "links": [
@@ -1562,9 +1562,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1574,7 +1574,7 @@
       "group": "M365 operator packages",
       "purpose": "Finds ownership, reporting-line, membership and OneDrive dependencies before offboarding and provides a sequenced planning view.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8leaver",
       "access": "Public",
       "links": [
@@ -1598,9 +1598,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1610,7 +1610,7 @@
       "group": "M365 operator packages",
       "purpose": "Finds SKU utilisation and dormant or disabled licensed users; calculates savings candidates only from operator-supplied prices.",
       "version": "1.1.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8license",
       "access": "Public",
       "links": [
@@ -1634,9 +1634,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1646,7 +1646,7 @@
       "group": "M365 operator packages",
       "purpose": "Uses an input workload inventory to estimate migration effort, elapsed time, risk and optional customer-priced costs for SharePoint, file shares, Exchange, Google Workspace, Dropbox and other workloads.",
       "version": "1.1.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8migrate",
       "access": "Public",
       "links": [
@@ -1669,9 +1669,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1681,7 +1681,7 @@
       "group": "M365 operator packages",
       "purpose": "Assesses privileged redundancy, emergency-access candidates, Conditional Access exclusions, domain posture and application credential runway.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8resilience",
       "access": "Public",
       "links": [
@@ -1705,9 +1705,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1717,7 +1717,7 @@
       "group": "M365 operator packages",
       "purpose": "Produces evidence-led checks of Conditional Access, privileged roles, application publisher posture and credential expiry.",
       "version": "1.1.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8baseline",
       "access": "Public",
       "links": [
@@ -1740,9 +1740,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1752,7 +1752,7 @@
       "group": "M365 operator packages",
       "purpose": "Discovers sites, lists and libraries, flags stale sites and scale risks, and produces an advisory modernization plan.",
       "version": "1.1.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8spmodern",
       "access": "Public",
       "links": [
@@ -1776,9 +1776,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1788,7 +1788,7 @@
       "group": "M365 operator packages",
       "purpose": "Captures normalized tenant configuration snapshots and compares them offline for added, removed and changed objects.",
       "version": "1.1.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8diff",
       "access": "Public",
       "links": [
@@ -1811,9 +1811,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1823,7 +1823,7 @@
       "group": "M365 operator packages",
       "purpose": "Assesses Entra domains/roles, enterprise applications and consent, Conditional Access, stale identities, Teams owners/members and SharePoint site lifecycle; emits governance snapshots.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8gov",
       "access": "Public",
       "links": [
@@ -1846,9 +1846,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1858,7 +1858,7 @@
       "group": "M365 operator packages",
       "purpose": "Collects tenant/domain, user, group, directory role, licence capacity/assignment, sensitivity-label and external-collaboration evidence.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8m365",
       "access": "Public",
       "links": [
@@ -1881,9 +1881,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1893,7 +1893,7 @@
       "group": "Modules and scripts",
       "purpose": "Offer an offline --plan; with an existing authorized Azure CLI human session and typed tenant confirmation create a NEW tenant-only SPA and service principal, verify object readbacks and output a public-ID portal setup link.",
       "version": "Checksum-pinned source",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -1911,9 +1911,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1923,7 +1923,7 @@
       "group": "Modules and scripts",
       "purpose": "Read user assignments through delegated Graph and export UserPrincipalName,SkuId CSV for License Assignment Reconcile.",
       "version": "S8.M365 >=1.1.1; examples preview 1.1.1",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -1940,9 +1940,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1952,7 +1952,7 @@
       "group": "Modules and scripts",
       "purpose": "Read one Entra application’s configured requiredResourceAccess and export an allowlisted JSON manifest for Permission Change Review.",
       "version": "S8.M365 >=1.1.1; examples preview 1.1.1",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -1969,9 +1969,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -1981,7 +1981,7 @@
       "group": "Modules and scripts",
       "purpose": "Read subscribed SKU capacity, consumption, warning/suspended units and available units through delegated Graph, then write JSON.",
       "version": "S8.M365 >=1.1.1; examples preview 1.1.1",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -1999,9 +1999,9 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "attribution": "Adapted from Eilaf Barmare / Microsoft 365 PnP Community, MIT. Preserve LICENSE-PNP.txt.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2011,7 +2011,7 @@
       "group": "Modules and scripts",
       "purpose": "Supplies Graph authentication, connection configuration, runtime setup, fixtures, source collection, evidence export and HTML reporting for package and standalone scripts.",
       "version": "1.1.1",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2028,9 +2028,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2040,7 +2040,7 @@
       "group": "Modules and scripts",
       "purpose": "Expose capacity_report(skus) and async license_capacity(graph); validate subscribed SKU evidence, calculate assignment-unit capacity and preserve missing counts as unknown.",
       "version": "Report schema 1.0.0 · package unversioned",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Private / restricted",
       "links": [
@@ -2058,9 +2058,9 @@
       ],
       "availability": "Private or restricted access required; this catalogue does not grant access.",
       "link_health": {
-        "state": "restricted",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Restricted link access is expected; existing access is required."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2070,7 +2070,7 @@
       "group": "Modules and scripts",
       "purpose": "Portable stdlib-only scan(text, review_date, stale_days, large_member_threshold, owner_site_threshold) engine reused unchanged in CPython tests and browser Pyodide.",
       "version": "1.0.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2087,9 +2087,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2099,7 +2099,7 @@
       "group": "Installers and runtime",
       "purpose": "Generate a Bash launcher that downloads create-connection.py to a private temporary directory, verifies its pinned SHA256 using Python, then runs the reviewed helper and cleans its temporary file.",
       "version": "Checksum-pinned bootstrap",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2116,9 +2116,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2128,7 +2128,7 @@
       "group": "Installers and runtime",
       "purpose": "Download a pinned System8 source archive, check SHA256, then run the per-user Windows setup for isolated S8 and S8.M365.",
       "version": "S8.M365 1.1.1 preview",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2145,9 +2145,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2157,7 +2157,7 @@
       "group": "Installers and runtime",
       "purpose": "Runs packages and reviewed local scripts through s8 run using isolated PowerShell, locked Graph modules and S8.M365 instead of relying on preinstalled machine modules.",
       "version": "S8.M365 1.1.1; upstream PowerShell 7.6.4; Microsoft.Graph modules 2.38.1",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2175,9 +2175,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2187,7 +2187,7 @@
       "group": "Installers and runtime",
       "purpose": "Installs an isolated per-user Windows toolchain, builds local s8.exe launcher, enables base m365, configures public tenant/client IDs and activates a validated release atomically.",
       "version": "Standalone preview",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2204,9 +2204,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2216,7 +2216,7 @@
       "group": "Installers and runtime",
       "purpose": "Downloads and verifies an immutable package-manager payload, installs machine-wide s8 command registration, and supports explicit ADMX package installation.",
       "version": "Not independently versioned",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2233,9 +2233,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2245,7 +2245,7 @@
       "group": "Installers and runtime",
       "purpose": "Provides s8 list/search/install/update/upgrade/doctor/remove/rollback and verified manifest/archive handling for System 8 utilities.",
       "version": "Not independently versioned",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2262,9 +2262,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2311,7 +2311,7 @@
       "group": "Development and delivery packs",
       "purpose": "Import supplied ADMX/ADML templates, validate XML, preview changes, snapshot a policy-template store, deploy selected templates and restore snapshots.",
       "version": "1.1.0",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": "s8 install admx",
       "access": "Public",
       "links": [
@@ -2329,9 +2329,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2341,7 +2341,7 @@
       "group": "Development and delivery packs",
       "purpose": "Non-admin GUI for installing/running operator packages, opening evidence folders, mapping access failures to least-privilege role requests, checking PIM eligibility and opening support/access-request routes.",
       "version": "v1.0.0 withdrawn",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2358,9 +2358,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2443,7 +2443,7 @@
       "group": "Earlier versions and attributed downloads",
       "purpose": "Download the unchanged Audit-RedirectURIChanged.kql query to inspect redirect URI updates in an authorized Entra AuditLogs workspace.",
       "version": "Attributed upstream query",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2467,9 +2467,9 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "attribution": "reprise99 / Sentinel-Queries, MIT, copyright 2024 reprise99.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2494,7 +2494,7 @@
       "access": "Public",
       "availability": "The live catalogue and maintenance source are public; this service does not publish private packages.",
       "category": "Catalogue maintenance service",
-      "checked_at": "2026-12-16",
+      "checked_at": "2026-12-21",
       "command": null,
       "group": "Development and delivery packs",
       "id": "m365-catalogue-refresh",
@@ -2520,9 +2520,9 @@
       "status_detail": "Origin refresh timer and development-event listener are active. The live addition and freshness checks passed. Public feeds are checked every 15 minutes; connected Sites and local development reconciliation is scheduled hourly when the Codex environment is available.",
       "version": "Source d74e07b",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2550,7 +2550,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2561,7 +2561,7 @@
       "group": "Browser tools",
       "purpose": "Move Excel date serials between workbooks without changing the calendar dates.",
       "version": "1.0.0",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2583,9 +2583,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2615,7 +2615,7 @@
       "group": "Browser tools",
       "purpose": "Turn your rehearsed slide times into a cue sheet for a shorter presentation slot.",
       "version": "1.0.0",
-      "checked_at": "2026-12-19",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2637,9 +2637,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2667,7 +2667,7 @@
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
         "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
+        "checked_at": "2026-12-21T10:00:22Z",
         "summary": "Catalogue links available."
       }
     },
@@ -2678,7 +2678,7 @@
       "group": "Browser tools",
       "purpose": "Turn your form’s answer routes into a checklist to follow in Microsoft Forms Preview.",
       "version": "1.0.0",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2700,9 +2700,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2712,7 +2712,7 @@
       "group": "Earlier versions and attributed downloads",
       "purpose": "Count Teams app installation events by app and installation scope over the last 30 days.",
       "version": "Upstream 96b1908",
-      "checked_at": "2026-12-20",
+      "checked_at": "2026-12-21",
       "command": null,
       "access": "Public",
       "links": [
@@ -2729,9 +2729,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2763,9 +2763,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     },
     {
@@ -2792,9 +2792,9 @@
       ],
       "availability": "Links point to the published tool, documentation, source or package indicated.",
       "link_health": {
-        "state": "reachable",
-        "checked_at": "2026-12-21T00:24:09Z",
-        "summary": "Catalogue links available."
+        "state": "unverified",
+        "checked_at": "2026-12-21T10:00:22Z",
+        "summary": "One or more links could not be verified in this refresh; prior lifecycle status is retained."
       }
     }
   ]
