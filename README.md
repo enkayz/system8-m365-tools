@@ -2,6 +2,10 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Excel Tab Rename Plan — 1.0.0 (2026-12-21)
+
+[Build a rename checklist](https://365.system8.com.au/tools/excel-tab-rename-plan/) for one workbook, including temporary names for swaps and a reverse checklist. No workbook access or sign-in. [Supported names and steps](docs/excel-tab-rename-plan.md). [Microsoft 365 upload and download counts](https://365.system8.com.au/tools/m365-upload-download-counts/) is a separate MIT source download.
+
 ## Forms Branch Checklist — 1.0.0 (2026-12-20)
 
 [Build a Preview checklist](https://365.system8.com.au/tools/forms-branch-checklist/) from ordered, required single-choice questions and their answer destinations. Review unreachable questions and download the walks to follow in Microsoft Forms Preview. The tool does not inspect or change your form. [Setup, bounds and text output](docs/forms-branch-checklist.md). [Teams app installation counts](https://365.system8.com.au/tools/teams-app-install-counts/) is a separate MIT source download.

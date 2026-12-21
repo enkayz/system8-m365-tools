@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Excel Tab Rename Plan · System8</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to tool</a>
+  <header><div class="bar"><strong>System8</strong><span>Microsoft 365 tools</span><a href="/tools/">All tools</a></div></header>
+  <main id="main" tabindex="-1">
+    <h1>Excel Tab Rename Plan</h1>
+    <p class="purpose">Plan the order to rename Excel tabs without using a name another sheet still holds.</p>
+    <p class="privacy">In this tab only. No workbook upload or sign-in.</p>
+    <noscript><p>Enable JavaScript and reload to build a plan in this tab.</p></noscript>
+    <section id="editor" class="panel" aria-labelledby="input-title" hidden>
+      <div class="body">
+        <h2 id="input-title">Sheet names</h2>
+        <p id="inventory-help">List every sheet in one workbook, including hidden sheets and chart sheets. Leave a desired name blank to keep the current name.</p>
+        <details><summary>Supported names</summary>
+          <p id="rules">Use 1–31 characters: A–Z, a–z, digits 0–9, hyphens, underscores and spaces inside names. No leading or trailing spaces. “History” is reserved in any letter case.</p>
+          <p>If any sheet has an unsupported name, don’t shorten, change or omit it to make a plan. Excel can allow names outside this tool’s rules.</p>
+        </details>
+        <details id="paste-panel"><summary>Paste several sheets</summary>
+          <label for="bulk">Sheet list</label>
+          <p id="paste-help" class="hint">Paste current names in one column, or current and desired names in two tab-separated columns. Use one line per sheet, without headers or empty rows. Adding a list keeps existing entries. Limit: 13,000 characters per paste and 200 sheets in total.</p>
+          <textarea id="bulk" rows="4" aria-describedby="paste-help bulk-error" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="off"></textarea>
+          <p id="bulk-error" class="error" aria-live="polite"></p>
+          <button type="button" id="import">Add pasted sheets</button>
+        </details>
+        <div id="rows"></div>
+        <div class="line"><button type="button" id="add">Add sheet</button><span id="count" class="hint"></span></div>
+      </div>
+      <div class="actions"><button type="button" id="build" class="primary">Build rename plan</button><button type="button" id="clear">Clear inputs</button></div>
+    </section>
+    <p id="status" class="hint" role="status"></p>
+    <section id="result" class="panel body" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Rename checklist</h2>
+      <p id="summary"></p>
+      <div id="instructions">
+        <p id="safety">Work on a copy. Check workbook structure protection, text references to sheet names and macros before renaming. This plan only checks the names you listed; it cannot confirm Excel will accept a rename.</p>
+        <h3>Rename in this order</h3>
+        <p class="hint" id="temp-note" hidden>Use the temporary names exactly as shown. A later step replaces each one.</p>
+        <ol id="forward" class="moves"></ol>
+        <details id="undo-panel"><summary>Undo the full plan</summary>
+          <p id="undo-help">Use this list only after completing the whole plan and only if the sheet names are unchanged since then. If you stopped partway, reverse only the completed steps, starting with the last one you did. This restores sheet names only.</p>
+          <ol id="undo" class="moves"></ol>
+        </details>
+      </div>
+      <button type="button" id="download" disabled>Download checklist (.txt)</button>
+      <p id="export-status" class="hint" role="status"></p>
+    </section>
+    <footer><details><summary>Data and permissions</summary>
+      <p>Only this page and its static files are requested from the host. Entries stay in this tab. The tool uses no analytics or browser storage and needs no Microsoft 365 permissions, admin consent, additional licence or API.</p>
+      <p>Clear inputs or reload to discard the plan. If you download the checklist, the text file contains sheet names and stays on your device until you delete it. This tool cannot read, change or restore a workbook.</p>
+    </details><span>System8 · Version <span id="version">1.0.0</span></span></footer>
+  </main>
+  <template id="sheet-template">
+    <fieldset><legend></legend><div class="pair">
+      <label>Current name<textarea rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
+      <label>Desired name<textarea rows="1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></label>
+      <button class="remove" type="button">Remove</button>
+    </div><p class="error" aria-live="polite"></p></fieldset>
+  </template>
+</body>
+</html>
