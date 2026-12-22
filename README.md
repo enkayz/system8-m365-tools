@@ -2,6 +2,10 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Word Merge Field Check — 1.0.0 (2026-12-22)
+
+[Check individual Word merge fields](https://365.system8.com.au/tools/word-merge-field-check/) against a replacement list’s header row without pasting recipient records. [Inputs and manual preview steps](docs/word-merge-field-check.md). [Teams shared channel creation events](https://365.system8.com.au/tools/shared-channel-creation-events/) is a separate MIT source download.
+
 ## Excel Tab Rename Plan — 1.0.0 (2026-12-21)
 
 [Build a rename checklist](https://365.system8.com.au/tools/excel-tab-rename-plan/) for one workbook, including temporary names for swaps and a reverse checklist. No workbook access or sign-in. [Supported names and steps](docs/excel-tab-rename-plan.md). [Microsoft 365 upload and download counts](https://365.system8.com.au/tools/m365-upload-download-counts/) is a separate MIT source download.

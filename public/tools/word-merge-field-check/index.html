@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Word Merge Field Check · System8</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to tool</a>
+  <header><div class="bar"><strong>System8</strong><span>Microsoft 365 tools</span><a href="/tools/">All tools</a></div></header>
+  <main id="main" tabindex="-1">
+    <h1>Word Merge Field Check</h1>
+    <p class="purpose">Compare the merge field names in a Word template with the column headings in a new Excel recipient list.</p>
+    <p class="privacy">Names and headings only. No uploads or sign-in. Do not paste recipient details.</p>
+    <noscript><p>Enable JavaScript and reload to compare names in this tab.</p></noscript>
+    <section id="editor" class="panel" aria-label="Comparison inputs" hidden>
+      <div class="inputs">
+        <div class="input-group">
+          <label for="fields">Word merge field names</label>
+          <p id="fields-help" class="help">Enter one individual field per line, as <code>ProjectCode</code> or <code>«ProjectCode»</code>. Use the name, not the field code or a previewed value.</p>
+          <textarea id="fields" rows="4" aria-describedby="fields-help fields-note fields-error" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+          <p id="fields-error" class="error" aria-live="polite"></p>
+          <p id="fields-note" class="note">Check Address Block and Greeting Line separately in Word using Match Fields.</p>
+        </div>
+        <div class="input-group">
+          <label for="headers">Excel column headings</label>
+          <p id="headers-help" class="help">Copy just the header cells from one Excel row and paste them together. Tabs separate columns. Do not select any rows below the headings.</p>
+          <textarea id="headers" rows="4" aria-describedby="headers-help headers-note headers-error" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+          <p id="headers-error" class="error" aria-live="polite"></p>
+          <p id="headers-note" class="note">Keep spaces and underscores as written. A single column is fine; commas do not separate headings.</p>
+        </div>
+      </div>
+      <div class="actions"><button class="primary" id="compare" type="button">Compare names</button><button id="clear" type="button">Clear inputs</button></div>
+    </section>
+    <p id="status" class="note" role="status"></p>
+    <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Comparison results</h2>
+      <p id="summary"></p><p id="scope" class="help"></p>
+      <h3>Word fields</h3><p id="field-help" class="help"></p><ul id="field-list" class="findings"></ul>
+      <h3>Duplicate headings</h3><p id="duplicate-help" class="help"></p><ul id="duplicates" class="labels"></ul>
+      <h3>Unused headings</h3><p id="unused-help" class="help"></p><ul id="unused" class="labels"></ul>
+      <h3>Check in Word</h3><ol id="preview"></ol>
+      <button id="download" type="button" disabled>Download checklist (.txt)</button>
+      <p id="export-status" class="note" role="status"></p>
+    </section>
+    <footer>
+      <details><summary>Data, permissions and limits</summary>
+        <p>Only this page and its static files are requested. The tool keeps entries in tab memory and uses no analytics, accounts or browser storage. No Microsoft 365 permissions, administrator consent, extra licence or API are needed.</p>
+        <p>Use up to 128 field lines and 128 columns. Each name can use up to 128 UTF-16 code units; each input, 20,000. Embedded tabs in names, multiline headings and hidden control characters are not supported. Check unsupported names in Word rather than simplifying them here.</p>
+        <p>Clear inputs or reload to discard the comparison. A downloaded text file contains the names and headings; delete it yourself when finished. This tool cannot change or restore your template or workbook.</p>
+      </details><span>System8 · Version 1.0.0</span>
+    </footer>
+  </main>
+</body>
+</html>
