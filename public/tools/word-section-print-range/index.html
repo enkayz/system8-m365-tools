@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.mjs" type="module"></script>
+  <title>Word Section Print Range · System8</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to tool</a>
+  <header><div class="bar"><strong>System8</strong><span>Microsoft 365 tools</span><a href="/tools/">All tools</a></div></header>
+  <main id="main" tabindex="-1">
+    <h1>Word Section Print Range</h1>
+    <p class="purpose">Turn physical page positions into a custom print range for English desktop Word for Windows, even when page numbering restarts.</p>
+    <p class="privacy">Numbers only. No document upload, sign-in or print submission.</p>
+    <noscript><p>Enable JavaScript and reload to build a range in this tab.</p></noscript>
+    <div class="worksheet" id="editor" hidden>
+      <section class="map-panel" aria-labelledby="map-title">
+        <h2 id="map-title">Map your sections</h2>
+        <p id="map-help">Add every section in document order, starting with section 1. Enter how many physical pages it occupies and the logical page number Word assigns to its first page.</p>
+        <details class="guidance"><summary>Where to find these numbers in Word</summary>
+          <p>In Print Layout, right-click the status bar and turn on <strong>Section</strong> and <strong>Formatted Page Number</strong> if available. Visit the first and last page of each section. Count its physical pages, including a cover even if it has no visible number.</p>
+          <p>For the first logical page, use Word’s page number, not a typed footer label. Check <strong>Page Number → Format Page Numbers</strong> if needed. Even when numbering continues, enter its actual first value; don’t leave it blank.</p>
+          <p>Example: if a section spans physical positions 4 through 8 and restarts at 1, enter <strong>5</strong> for its count and <strong>1</strong> for its first logical page.</p>
+        </details>
+        <div id="sections">
+          <fieldset class="section-row">
+            <legend>Section 1</legend>
+            <div class="row-fields">
+              <label>Physical page count<input class="count" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Physical page count, section 1" aria-describedby="map-help"></label>
+              <label>First logical page<input class="first" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="First logical page, section 1" aria-describedby="map-help"></label>
+              <button type="button" class="remove" aria-label="Remove section 1" hidden>Remove</button>
+            </div>
+          </fieldset>
+        </div>
+        <button id="add" type="button">Add section</button>
+      </section>
+      <section class="selection-panel" aria-labelledby="selection-title">
+        <h2 id="selection-title">Choose pages</h2>
+        <label for="positions">Physical positions to print</label>
+        <p id="positions-help">Count from the start of the document: the cover is position 1. Separate single pages and ranges with commas.</p>
+        <textarea id="positions" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="positions-help" placeholder="Example: 2, 4-7, 10"></textarea>
+        <p id="scope">Use whole pages and positive decimal numbers only. Not for continuous or midpage section breaks, odd/even breaks that add blank pages, chapter numbers, Roman numerals or custom footer labels.</p>
+        <div class="actions"><button class="primary" type="button" id="build">Build Pages text</button><button id="clear" type="button">Clear inputs</button></div>
+      </section>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <p id="status" role="status"></p>
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Review the range</h2>
+      <p id="summary"></p><p id="normalized"></p>
+      <label for="range">Pages text for Word</label>
+      <textarea id="range" rows="2" readonly spellcheck="false" aria-describedby="word-check"></textarea>
+      <div class="actions"><button type="button" id="select" disabled>Select Pages text</button><button type="button" id="download" disabled>Download review (.txt)</button></div>
+      <p id="export-status" role="status"></p>
+      <p id="word-check">Paste only the Pages text into <strong>File → Print → Custom Print → Pages</strong> in desktop Word. Check that the intended pages are selected before printing. If the preview isn’t clear, print to PDF first and inspect the pages and count. Stop if they differ.</p>
+      <table><caption>Selected pages</caption><thead><tr><th scope="col">Physical positions</th><th scope="col">Section</th><th scope="col">Word range</th></tr></thead><tbody id="pieces"></tbody></table>
+      <details class="guidance"><summary>Full section map</summary>
+        <table><caption>All sections in document order</caption><thead><tr><th scope="col">Section</th><th scope="col">Physical positions</th><th scope="col">Logical pages</th></tr></thead><tbody id="section-map"></tbody></table>
+      </details>
+    </section>
+    <footer><details><summary>Privacy, limits and permissions</summary>
+      <p>This tool requests only its static page and assets. Your entries stay in this tab; no browser storage, analytics, Microsoft 365 permissions, admin consent, extra licence or API is used. Desktop Word is needed separately to check the range.</p>
+      <p>Tool limits: 64 sections; 9,999 physical pages in total; logical numbers 1–9,999; 128 selection items and 2,048 input characters. Pages text is limited to 200 characters. Split longer selections into smaller jobs without omitting any sections. These are tool limits, not Word specifications.</p>
+      <p>Reload to discard entries. A saved text file or text you copy stays on your device until you remove it. This tool cannot change the document, send or undo a print job, or clear your clipboard.</p>
+    </details><span>System8 · Version 1.0.0</span></footer>
+  </main>
+</body>
+</html>
