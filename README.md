@@ -2,6 +2,10 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## PowerPoint Poster Scale — 1.0.0 (2026-12-24)
+
+[Calculate poster settings](https://365.system8.com.au/tools/powerpoint-poster-scale/) from finished width, height and printed text size. [Setup and print-shop handoff](docs/powerpoint-poster-scale.md). [Guest sharing event counts](https://365.system8.com.au/tools/guest-sharing-event-counts/) is a separate attributed MIT source download.
+
 ## Word Section Print Range — 1.0.0 (2026-12-23)
 
 [Build a Word print range](https://365.system8.com.au/tools/word-section-print-range/) for physical pages in a document that restarts page numbering. [Supported section layouts and instructions](docs/word-section-print-range.md). [Teams member role changes](https://365.system8.com.au/tools/teams-member-role-events/) is a separate attributed MIT source download.

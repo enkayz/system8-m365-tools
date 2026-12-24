@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PowerPoint Poster Scale · System8</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to worksheet</a>
+  <header><div class="bar"><strong>System8</strong><span>Microsoft 365 tools</span><nav aria-label="Tools"><a href="/tools/">All tools</a></nav></div></header>
+  <main id="main" tabindex="-1">
+    <h1>PowerPoint Poster Scale</h1>
+    <p class="purpose">Turn a finished poster size into PowerPoint slide settings and a note for the print shop.</p>
+    <noscript><p>Enable JavaScript and reload to calculate a slide size.</p></noscript>
+    <div class="sheet" id="worksheet" hidden>
+      <form id="form" autocomplete="off" novalidate>
+        <h2>Finished poster</h2>
+        <label for="unit">Measurement unit</label>
+        <select id="unit" aria-describedby="unit-help"><option value="cm">Centimetres (cm)</option><option value="in">Inches (in)</option></select>
+        <p class="hint" id="unit-help">Each unit keeps its own width and height.</p>
+        <div class="pair" data-unit="cm">
+          <div><label for="width-cm">Finished width (cm)</label><input id="width-cm" data-field="width" type="text" inputmode="decimal" spellcheck="false" placeholder="e.g. 180" aria-describedby="dimension-help error-width-cm"><p class="error" id="error-width-cm"></p></div>
+          <div><label for="height-cm">Finished height (cm)</label><input id="height-cm" data-field="height" type="text" inputmode="decimal" spellcheck="false" placeholder="e.g. 120" aria-describedby="dimension-help error-height-cm"><p class="error" id="error-height-cm"></p></div>
+        </div>
+        <div class="pair" data-unit="in" hidden>
+          <div><label for="width-in">Finished width (in)</label><input id="width-in" data-field="width" type="text" inputmode="decimal" spellcheck="false" placeholder="e.g. 72" aria-describedby="dimension-help error-width-in"><p class="error" id="error-width-in"></p></div>
+          <div><label for="height-in">Finished height (in)</label><input id="height-in" data-field="height" type="text" inputmode="decimal" spellcheck="false" placeholder="e.g. 48" aria-describedby="dimension-help error-height-in"><p class="error" id="error-height-in"></p></div>
+        </div>
+        <p id="dimension-help" class="hint">Up to 9999.99 per edge. Use numbers only, with at most two decimal places.</p>
+        <label for="body">Printed body text (pt)</label>
+        <input id="body" data-field="body" type="text" inputmode="numeric" spellcheck="false" value="32" aria-describedby="body-help error-body">
+        <p class="error" id="error-body"></p>
+        <p id="body-help" class="hint">Size you want on paper, in whole points (4–400).</p>
+        <div class="actions"><button type="submit" class="primary">Calculate slide size</button></div>
+        <p class="custody">Numbers stay in this tab. No file upload, sign-in or print submission.</p>
+        <p id="status" role="status" tabindex="-1"></p>
+      </form>
+      <div class="handoff">
+        <section id="method" aria-labelledby="method-title">
+          <h2 id="method-title">Choosing a slide size</h2>
+          <p>The worksheet chooses the largest of these slide sizes that fits both edges. Width, height and body text use the same scale.</p>
+          <table><thead><tr><th scope="col">Design the slide at</th><th scope="col">Print the PDF at</th></tr></thead>
+            <tbody><tr><td>Full size</td><td>100%</td></tr><tr><td>Half size</td><td>200%</td></tr><tr><td>Quarter size</td><td>400%</td></tr></tbody></table>
+          <p>In desktop PowerPoint, each slide edge must be between <strong>2.54 and 142.24 cm</strong> (1–56 in), inclusive.</p>
+        </section>
+        <section id="result" aria-labelledby="result-title" hidden>
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p id="setup">Start a new blank presentation before layout. In desktop PowerPoint for Windows, open <strong>Design → Slide Size → Custom Slide Size</strong>. Enter both measurements with their units. After layout, export the slide as a PDF at that page size.</p>
+          <dl><div><dt>PowerPoint width</dt><dd id="slide-width"></dd></div><div><dt>PowerPoint height</dt><dd id="slide-height"></dd></div><div><dt>PowerPoint body text</dt><dd id="slide-body"></dd></div></dl>
+          <h3>Print shop note</h3>
+          <p id="instruction"></p>
+          <p id="checks">Confirm the PDF page size and any rounding with the shop before printing. Ask about margins, bleed and printer limits; none are included in these dimensions.</p>
+          <button type="button" id="download" aria-describedby="download-help" disabled>Download print note (.txt)</button>
+          <p id="download-help" class="hint">The text file contains the dimensions, type sizes and print instructions.</p>
+          <p class="hint" id="export-status" role="status"></p>
+        </section>
+      </div>
+    </div>
+    <footer><details><summary>Limits, sources and data handling</summary>
+      <p>Dimensions accept positive numbers up to 9999.99 in the chosen unit. This worksheet uses whole-point sizes on the slide. At half size, use an even printed point size; at quarter size, use a multiple of four.</p>
+      <p><a href="https://support.microsoft.com/en-us/powerpoint/change-the-size-of-your-powerpoint-slides">Microsoft Support: Change the size of your PowerPoint slides</a> (checked 24 December 2026). The width and height limits apply separately. Controls and displayed precision can vary by PowerPoint version.</p>
+      <p>Only the page and its static assets are requested. The worksheet uses no storage, analytics, Microsoft 365 permissions, admin consent, licence or API. Reload to discard entries. A downloaded note remains on your device until you delete it. This tool cannot inspect or change a deck, check a PDF or undo a print job.</p>
+    </details><span>System8 · Version 1.0.0</span></footer>
+  </main>
+</body>
+</html>
