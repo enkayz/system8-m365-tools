@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Excel Row Highlight · System8</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to worksheet</a>
+  <header><div class="bar"><strong>System8</strong><span>Microsoft 365 tools</span><nav aria-label="Tools"><a href="/tools/">All tools</a></nav></div></header>
+  <main id="main" tabindex="-1">
+    <h1>Excel Row Highlight</h1>
+    <p class="purpose">Build an Excel rule that highlights each row when its status matches the text you choose.</p>
+    <noscript>Enable JavaScript and reload to build a rule.</noscript>
+    <div class="sheet" id="worksheet" hidden>
+      <form id="form" novalidate autocomplete="off" spellcheck="false">
+        <h2>Rows to highlight</h2>
+        <label for="range">Cell range</label>
+        <input id="range" placeholder="A2:F80" value="A2:F80" required aria-describedby="range-help range-error" autocapitalize="characters">
+        <div class="error" id="range-error" role="alert"></div>
+        <p class="hint" id="range-help">One block of cells, without headings.</p>
+        <label for="column">Status column</label>
+        <input id="column" placeholder="D" value="D" required aria-describedby="column-help column-error" autocapitalize="characters">
+        <div class="error" id="column-error" role="alert"></div>
+        <p class="hint" id="column-help">Letters only, e.g. D or AA on the same sheet.</p>
+        <label for="status">Status text</label>
+        <input id="status" required placeholder="e.g. Pending" aria-describedby="status-help status-error" autocapitalize="off">
+        <div class="error" id="status-error" role="alert"></div>
+        <p class="hint" id="status-help">Up to 60 characters. Start with a letter. Capitalisation doesn’t matter.</p>
+        <label for="current">Existing reference (optional)</label>
+        <input id="current" placeholder="e.g. D$2" aria-describedby="current-help current-error" autocapitalize="characters">
+        <div class="error" id="current-error" role="alert"></div>
+        <p class="hint" id="current-help">With the top-left cell active, enter just the status cell from your old rule, including any $ signs.</p>
+        <div class="actions"><button class="primary" type="submit">Build rule</button><button id="clear" type="button">Clear</button></div>
+        <p class="custody">No sign-in or upload. Only copy or download what you want to keep.</p>
+      </form>
+      <section class="handoff" aria-labelledby="output">
+        <h2 id="output" tabindex="-1">Conditional formatting rule</h2>
+        <div id="empty"><p>Enter the status you want to highlight, then select <strong>Build rule</strong>.</p>
+          <p>Check which status cell each corner of your range will use before you apply the rule in Excel.</p></div>
+        <div id="result" hidden>
+          <div class="line"><h3>Formula</h3><button id="copy" type="button">Copy formula</button></div><code dir="ltr" id="formula"></code>
+          <div role="status" id="notice"></div>
+          <h3>Applies to</h3><code id="applies"></code>
+          <p id="explain"></p>
+          <p id="verdict" hidden></p>
+          <table><caption>Cells checked at the corners</caption>
+            <thead><tr><th scope="col">Cell to format</th><th scope="col">New rule</th><th id="old" scope="col" hidden>Existing ref.</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <h3>In Excel for Windows</h3>
+          <ol id="setup"><li id="select"></li>
+            <li>Choose <strong>Home → Conditional Formatting → New Rule → Use a formula to determine which cells to format</strong>.</li>
+            <li>Paste the formula above. Choose <strong>Format → Fill</strong>, pick a colour and confirm.</li>
+            <li>In <strong>Manage Rules</strong>, check <strong>Applies to</strong> against the range above. Test a matching and a non-matching row.</li>
+          </ol>
+          <div class="actions exports"><button id="download" type="button">Download instructions (.txt)</button></div>
+          <p class="hint">Includes the rule, status text and cell checks.</p>
+        </div>
+      </section>
+    </div>
+    <details><summary>Access, privacy and undo</summary>
+      <p>This page needs no account, add-in, API, licence or admin consent. Only static files load from System8. Entries stay in this tab until you copy or download them. Clear or reload to discard entries. Your browser may ask to copy the formula. Clearing cannot undo a copy or delete downloads.</p>
+      <p>To use the rule, you need Excel with formula-based conditional formatting and permission to edit the sheet. Use A1 references and text statuses, not numbers, dates or error values. Other rules may affect the result. This page does not read or change your workbook.</p>
+      <p>To undo a new rule in Excel, go to <strong>Conditional Formatting → Manage Rules</strong> and remove only the rule you added. Save the old settings before editing an existing rule.</p>
+    </details>
+    <footer>System8 · Version 1.0.0 · <a href="https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-25/public/tools/excel-row-highlight" rel="noreferrer">Source</a></footer>
+  </main>
+</body>
+</html>

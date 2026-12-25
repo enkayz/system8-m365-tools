@@ -2,6 +2,10 @@
 
 Static browser-local tools and attributed source downloads. Published archive: https://365.system8.com.au/tools/.
 
+## Excel Row Highlight — 1.0.0 (2026-12-25)
+
+[Build a status-based row rule](https://365.system8.com.au/tools/excel-row-highlight/) and compare a reference from an existing rule. [Setup and checks](docs/excel-row-highlight.md). [New Microsoft 365 audit operations](https://365.system8.com.au/tools/m365-new-audit-operations/) is a separate attributed MIT source download.
+
 ## PowerPoint Poster Scale — 1.0.0 (2026-12-24)
 
 [Calculate poster settings](https://365.system8.com.au/tools/powerpoint-poster-scale/) from finished width, height and printed text size. [Setup and print-shop handoff](docs/powerpoint-poster-scale.md). [Guest sharing event counts](https://365.system8.com.au/tools/guest-sharing-event-counts/) is a separate attributed MIT source download.

@@ -1,0 +1,16 @@
+# Excel Row Highlight 1.0.0 · 25 December 2026
+
+Create a formula-based conditional formatting rule for the cells in each row of one Excel range. The page does not need Excel, Office APIs, an add-in, sign-in, a licence or admin consent. Applying the rule yourself needs an editable sheet in an Excel version with formula-based conditional formatting. Menu names here are for Excel for Windows.
+
+1. Enter one rectangle in A1 notation, top left to bottom right, without headers or a sheet name (for example `B8:F95`). Column letters A–XFD and rows 1–1048576 only. The status column can be outside the range but must be on this sheet.
+2. Enter a text label starting with a letter. Upper and lower case are compared with Excel’s ordinary `=` operator. Use at most 60 Unicode code points: letters, combining marks, decimal digits, internal spaces, periods, slashes or hyphens. Spaces matter. No dates, numeric values, invisible formatting codes or quotes. Do not paste a data block.
+3. Optional: select the top-left cell of the same range before reading the status reference from an existing rule. Enter just that reference (such as `E$8`), not a formula. Build the rule. Check the corner addresses: the proposed formula locks the column but lets the row move. For example `=$E8="Pending"` checks E95 at both B95 and F95. `E$8` at B8 would instead check I8 at F95. The preview does not evaluate formulas, data, other rules or Excel’s handling of relative references beyond the grid. It shows such offsets as outside the grid. With a single row or column different anchors may address the same cells in this range only.
+4. Select the range with its top-left cell active. Use Home → Conditional Formatting → New Rule → Use a formula to determine which cells to format. Paste the formula and choose Format → Fill. Confirm and check **Applies to** in Manage Rules. Verify matching and non-matching rows. Check priority and Stop If True if other rules interfere. Save any previous settings before editing. To undo a new rule, remove just that rule in Manage Rules.
+
+## Handling
+
+Static assets from System8 only; ordinary page request metadata reaches the host. The tool has no workbook or tenant access. Inputs and output live in page memory. Clear or reload to discard entries. Clipboard write is explicit and may be denied: select and copy manually instead. The optional UTF-8 .txt note includes the status text, formula, addresses and instructions. Clipboard contents, prior downloads and Excel edits are not removed by Clear.
+
+## Local checks
+
+Serve `public/` on loopback with JavaScript MIME for `.mjs`. From the checkout, run `node --test --test-reporter=tap tests/row-highlight-core.test.mjs tests/row-highlight-archive.test.mjs`. For `tests/row-highlight-browser.test.mjs`, set `ROW_TOOL_URL` to the full local `/tools/excel-row-highlight/` URL and `ROW_EVIDENCE_DIR` to an empty outside directory. Use Node 22+, Playwright and its Chromium build; `PLAYWRIGHT_MODULE` and `PLAYWRIGHT_BROWSERS_PATH` may point to existing installations. The static deployment consists of index.html, style.css, app.mjs and core.mjs under the tool path. Roll back the matching archive and tool files together to the previous reviewed release.
