@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PowerPoint Clip Captions · System8</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to captions</a>
+  <header><div class="bar"><strong>System8</strong><span>Microsoft 365 tools</span><nav aria-label="Tools"><a href="/tools/">All tools</a></nav></div></header>
+  <main id="main" tabindex="-1">
+    <h1>PowerPoint Clip Captions</h1>
+    <p class="purpose">Turn a full recording’s SRT captions into a WebVTT file timed to a shorter video clip for PowerPoint.</p>
+    <form novalidate autocomplete="off">
+      <div class="pair">
+        <div>
+          <label for="srt">Original captions (.srt)</label>
+          <input id="srt" type="file" accept=".srt" aria-describedby="requirements custody">
+          <p class="hint" id="requirements">Plain UTF-8 text, up to 512 KiB and 2,000 captions. Use numbered captions in time order with no overlap.</p>
+          <p id="custody">Your captions stay in this tab. No upload or sign-in.</p>
+        </div>
+        <div>
+          <div class="times">
+            <div><label for="start">Clip start</label><input id="start" value="00:00:00.000" aria-describedby="format" spellcheck="false"></div>
+            <div><label for="end">Clip end</label><input id="end" placeholder="00:01:30.000" aria-describedby="format" spellcheck="false"></div>
+          </div>
+          <p class="hint" id="format">Enter times from the original recording, not the clip duration. Use HH:MM:SS or HH:MM:SS.mmm, for example 00:01:30.500.</p>
+          <p>Use one separately exported clip at its original speed. The video itself isn’t needed here.</p>
+        </div>
+      </div>
+      <div class="actions"><button type="submit">Review captions</button><button id="clear" class="secondary" type="button">Clear</button></div>
+      <p id="error" role="alert"></p>
+      <p role="status" id="progress"></p>
+    </form>
+    <section hidden id="result" aria-labelledby="heading">
+      <h2 id="heading" tabindex="-1">Clip captions</h2>
+      <p id="counts"></p>
+      <div id="edges" hidden>
+        <h3>Check the words at the cut</h3>
+        <p id="listen">Listen to your clip. Edit each cut caption to match what you hear, then confirm it or leave it out. Times below start from zero in the clip.</p>
+        <div id="cuts"></div>
+      </div>
+      <p id="notice" role="status"></p>
+      <div id="output" hidden>
+        <label for="preview">WebVTT preview</label>
+        <textarea id="preview" rows="10" readonly spellcheck="false"></textarea>
+        <div class="actions"><button id="save" type="button">Download .vtt</button></div>
+        <p>In PowerPoint for Microsoft 365, select the exported video on your slide. Choose <strong>Playback → Insert Captions → Insert Captions</strong>, select the saved file and play the clip to check the timing.</p>
+      </div>
+    </section>
+    <details>
+      <summary>Caption format and privacy</summary>
+      <p>Use plain text without styling, position codes or angle brackets. Separate numbered captions with one empty line. Example:</p>
+      <pre>1
+00:00:02,000 --&gt; 00:00:04,500
+Welcome back.</pre>
+      <p>System8 serves the page and receives normal file request metadata. The tool uses browser memory only, with no Microsoft permissions, admin consent, API or add-in. No video, presentation or tenant is read or changed. Clear or reload to discard the session. Downloads stay on your device.</p>
+    </details>
+    <footer>System8 · Version 1.0.0 · <a href="https://github.com/enkayz/system8-m365-tools/tree/daily-2026-12-27/public/tools/powerpoint-clip-captions" rel="noreferrer">Source</a></footer>
+  </main>
+</body>
+</html>
